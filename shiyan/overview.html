@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>校园小额助学互助金管理平台｜原型设计方案</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background-color: #eef6ff;
+    }
+    .page-grid {
+      background-image: linear-gradient(rgba(44, 92, 151, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(44, 92, 151, 0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .mini-line { height: 4px; border-radius: 999px; background: #dbe7f4; }
+    .card-lift { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+    .card-lift:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -26px rgba(32, 76, 128, 0.48); border-color: #aecae8; }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden text-[#183654]">
+<div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_8%_10%,rgba(255,255,255,0.96),transparent_34%),radial-gradient(circle_at_88%_16%,rgba(180,214,248,0.50),transparent_32%),linear-gradient(135deg,#f5faff_0%,#e9f4ff_52%,#f6fbff_100%)]"></div>
+<div class="pointer-events-none fixed -left-24 top-56 -z-10 h-[420px] w-[420px] rounded-full bg-[#c9e2ff]/30 blur-3xl"></div>
+<div class="pointer-events-none fixed -right-20 bottom-0 -z-10 h-[360px] w-[360px] rounded-full bg-[#a9cdf2]/20 blur-3xl"></div>
+<div class="relative mx-auto min-h-screen max-w-[1800px] px-10 py-8 xl:px-16">
+<header class="mb-7 flex items-start justify-end gap-8">
+<div class="flex shrink-0 items-center gap-3">
+<span class="hidden items-center gap-2 rounded-xl border border-white/80 bg-white/70 px-4 py-2.5 text-[13px] font-medium text-[#4c6b89] shadow-sm backdrop-blur xl:flex">
+<iconify-icon class="text-[17px]" icon="solar:layers-minimalistic-outline"></iconify-icon>
+          10 个核心界面
+        </span>
+<span class="rounded-xl border border-white/90 bg-white/90 px-4 py-2.5 text-[14px] font-medium text-[#415f7d] shadow-[0_8px_24px_-16px_rgba(32,76,128,0.5)] backdrop-blur">
+          Overview
+        </span>
+</div>
+</header>
+<main class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+<!-- 学生端 -->
+<section class="rounded-[26px] border border-white/90 bg-white/70 p-5 shadow-[0_24px_70px_-52px_rgba(32,76,128,0.62)] backdrop-blur-sm">
+<div class="mb-4 flex items-center justify-between gap-4 px-1">
+<div class="flex items-center gap-3">
+<span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e8f2fd] text-[#2c5c97]">
+<iconify-icon class="text-[23px]" icon="solar:user-rounded-bold-duotone"></iconify-icon>
+</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="rounded-md bg-[#2c5c97] px-2 py-0.5 text-[11px] font-bold tracking-wide text-white">P2 — P6</span>
+<h2 class="text-[21px] font-bold tracking-tight text-[#173f6c]">学生端 <span class="text-[#2c5c97]">5 个页面</span></h2>
+</div>
+<p class="mt-1 text-[12px] text-[#7893ad]">申请、进度、还款与个人资料，无侧边栏居中卡片布局</p>
+</div>
+</div>
+<span class="flex items-center gap-1.5 rounded-full bg-[#f1f7fe] px-3 py-1.5 text-[11px] font-medium text-[#6688a8]">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>流程已打通
+          </span>
+</div>
+<div class="rounded-2xl border border-[#dbe8f5] bg-[#f7fbff]/90 p-3">
+<div class="mb-2 flex items-center justify-between px-1">
+<span class="text-[11px] font-semibold tracking-wide text-[#7895b2]">核心服务路径</span>
+<div class="flex items-center gap-1.5 text-[10px] text-[#7895b2]">
+<a class="transition hover:text-[#2c5c97]" href="student-login.html">登录</a>
+<iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+<a class="transition hover:text-[#2c5c97]" href="personal-center.html">个人中心</a>
+<span class="mx-1 h-3 w-px bg-[#d5e3f1]"></span>
+<a class="transition hover:text-[#2c5c97]" href="aid-apply.html">提交申请</a>
+<iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+<a class="transition hover:text-[#2c5c97]" href="apply-status.html">进度查询</a>
+</div>
+</div>
+<div class="flex items-stretch gap-1">
+<a class="card-lift group flex min-w-0 flex-1 flex-col rounded-xl border border-[#e2ebf5] bg-white p-2.5 shadow-[0_10px_24px_-22px_rgba(32,76,128,0.58)]" href="student-login.html">
+<div class="relative h-[104px] overflow-hidden rounded-lg border border-[#e6eef7] bg-[#fbfdff] p-2">
+<div class="mb-2 flex items-center gap-1">
+<span class="h-1.5 w-1.5 rounded-full bg-[#ff8f86]"></span>
+<span class="h-1.5 w-1.5 rounded-full bg-[#f5cc6c]"></span>
+<span class="h-1.5 w-1.5 rounded-full bg-[#8ed0a0]"></span>
+</div>
+<div class="mx-auto mt-2 w-[76%] rounded-md border border-[#e2eaf4] bg-white p-2 shadow-sm">
+<div class="mini-line mx-auto mb-2 w-[68%] bg-[#c8d9ea]"></div>
+<div class="mb-1.5 h-3 rounded border border-[#dbe6f2] bg-[#f9fbfe]"></div>
+<div class="mb-2 h-3 rounded border border-[#dbe6f2] bg-[#f9fbfe]"></div>
+<div class="h-3 rounded bg-[#2c5c97]"></div>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-2 px-0.5">
+<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#eaf3fd] text-[11px] font-bold text-[#2c5c97]">1</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#284d73]">学生登录页</p>
+<p class="truncate text-[10px] text-[#8aa0b5]">StudentLogin</p>
+</div>
+<iconify-icon class="ml-auto shrink-0 text-[14px] text-[#a1b7cc] group-hover:text-[#2c5c97]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</div>
+</a>
+<div class="flex w-6 shrink-0 flex-col items-center justify-center gap-1">
+<span class="text-[9px] font-medium text-[#8aa0b5]">登录</span>
+<iconify-icon class="text-[15px] text-[#7fa3c5]" icon="solar:arrow-right-linear"></iconify-icon>
+</div>
+<a class="card-lift group flex min-w-0 flex-1 flex-col rounded-xl border border-[#e2ebf5] bg-white p-2.5 shadow-[0_10px_24px_-22px_rgba(32,76,128,0.58)]" href="aid-apply.html">
+<div class="relative h-[104px] overflow-hidden rounded-lg border border-[#e6eef7] bg-[#fbfdff] p-2">
+<div class="mb-2 flex items-center justify-between">
+<div class="mini-line w-10 bg-[#c9d9ea]"></div>
+<div class="h-2 w-8 rounded bg-[#dbe7f3]"></div>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center gap-1.5"><span class="h-1.5 w-4 rounded bg-[#d7e4f0]"></span><span class="h-2.5 flex-1 rounded border border-[#dce8f4]"></span></div>
+<div class="flex items-center gap-1.5"><span class="h-1.5 w-4 rounded bg-[#d7e4f0]"></span><span class="h-2.5 flex-1 rounded border border-[#dce8f4]"></span></div>
+<div class="flex items-center gap-1.5"><span class="h-1.5 w-4 rounded bg-[#d7e4f0]"></span><span class="h-2.5 flex-1 rounded border border-[#cfe0ef] bg-white"></span></div>
+<div class="flex justify-center pt-1"><span class="h-3 w-14 rounded bg-[#2c5c97]"></span><span class="ml-1 h-3 w-8 rounded border border-[#d4e0ec]"></span></div>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-2 px-0.5">
+<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#eaf3fd] text-[11px] font-bold text-[#2c5c97]">2</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#284d73]">互助金申请表单</p>
+<p class="truncate text-[10px] text-[#8aa0b5]">AidApply</p>
+</div>
+<iconify-icon class="ml-auto shrink-0 text-[14px] text-[#a1b7cc] group-hover:text-[#2c5c97]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</div>
+</a>
+<div class="flex w-6 shrink-0 flex-col items-center justify-center gap-1">
+<span class="text-[9px] font-medium text-[#8aa0b5]">提交</span>
+<iconify-icon class="text-[15px] text-[#7fa3c5]" icon="solar:arrow-right-linear"></iconify-icon>
+</div>
+<a class="card-lift group flex min-w-0 flex-1 flex-col rounded-xl border border-[#e2ebf5] bg-white p-2.5 shadow-[0_10px_24px_-22px_rgba(32,76,128,0.58)]" href="apply-status.html">
+<div class="relative h-[104px] overflow-hidden rounded-lg border border-[#e6eef7] bg-[#fbfdff] p-2">
+<div class="mb-2 flex items-center justify-between">
+<div class="mini-line w-14 bg-[#b9d0e5]"></div>
+<div class="h-2 w-6 rounded bg-[#e5eef7]"></div>
+</div>
+<div class="overflow-hidden rounded-sm border border-[#e1eaf3]">
+<div class="grid grid-cols-3 bg-[#2c5c97] px-1 py-1 text-[5px] text-white">
+<span>编号</span><span>金额</span><span>状态</span>
+</div>
+<div class="grid grid-cols-3 items-center border-b border-[#edf2f7] px-1 py-1.5 text-[5px] text-[#7d96ae]">
+<span>SQ1001</span><span>2000</span><span class="w-fit rounded-full bg-amber-100 px-1 py-0.5 text-amber-600">初审</span>
+</div>
+<div class="grid grid-cols-3 items-center border-b border-[#edf2f7] px-1 py-1.5 text-[5px] text-[#7d96ae]">
+<span>SQ1002</span><span>1500</span><span class="w-fit rounded-full bg-emerald-100 px-1 py-0.5 text-emerald-600">通过</span>
+</div>
+<div class="grid grid-cols-3 items-center px-1 py-1.5 text-[5px] text-[#7d96ae]">
+<span>SQ1003</span><span>800</span><span class="w-fit rounded-full bg-rose-100 px-1 py-0.5 text-rose-500">驳回</span>
+</div>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-2 px-0.5">
+<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#eaf3fd] text-[11px] font-bold text-[#2c5c97]">3</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#284d73]">我的申请进度</p>
+<p class="truncate text-[10px] text-[#8aa0b5]">ApplyStatus</p>
+</div>
+<iconify-icon class="ml-auto shrink-0 text-[14px] text-[#a1b7cc] group-hover:text-[#2c5c97]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</div>
+</a>
+</div>
+<div class="mt-2.5 grid grid-cols-3 gap-2">
+<a class="card-lift group flex min-w-0 flex-col rounded-xl border border-[#e2ebf5] bg-white p-2.5 shadow-[0_10px_24px_-22px_rgba(32,76,128,0.58)]" href="repay-record.html">
+<div class="h-[80px] overflow-hidden rounded-lg border border-[#e6eef7] bg-[#fbfdff] p-2">
+<div class="mb-1.5 flex items-center justify-between">
+<div class="mini-line w-12 bg-[#b9d0e5]"></div>
+<div class="h-2.5 w-9 rounded bg-[#dce8f3]"></div>
+</div>
+<div class="overflow-hidden rounded-sm border border-[#e4edf6]">
+<div class="h-3 bg-[#2c5c97]"></div>
+<div class="flex items-center justify-between border-b border-[#edf2f7] px-1 py-1">
+<span class="h-1.5 w-8 rounded bg-[#d8e4f0]"></span>
+<span class="h-2 w-6 rounded-full bg-amber-100"></span>
+<span class="h-2.5 w-7 rounded border border-[#4e87c6]"></span>
+</div>
+<div class="flex items-center justify-between px-1 py-1">
+<span class="h-1.5 w-8 rounded bg-[#d8e4f0]"></span>
+<span class="h-2 w-6 rounded-full bg-emerald-100"></span>
+<span class="h-1.5 w-4 rounded bg-[#e7eef6]"></span>
+</div>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-2 px-0.5">
+<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#eaf3fd] text-[11px] font-bold text-[#2c5c97]">4</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#284d73]">还款计划 &amp; 记录</p>
+<p class="truncate text-[10px] text-[#8aa0b5]">RepayRecord</p>
+</div>
+<iconify-icon class="ml-auto shrink-0 text-[14px] text-[#a1b7cc] group-hover:text-[#2c5c97]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</div>
+</a>
+<a class="card-lift group flex min-w-0 flex-col rounded-xl border border-[#e2ebf5] bg-white p-2.5 shadow-[0_10px_24px_-22px_rgba(32,76,128,0.58)]" href="personal-center.html">
+<div class="h-[80px] overflow-hidden rounded-lg border border-[#e6eef7] bg-[#fbfdff] p-2">
+<div class="flex h-full gap-2">
+<div class="flex w-[34%] flex-col items-center justify-center rounded-md border border-[#e4edf6] bg-white">
+<span class="mb-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#dfe8f2]">
+<iconify-icon class="text-[13px] text-[#9bb1c5]" icon="solar:user-rounded-bold"></iconify-icon>
+</span>
+<span class="h-1 w-8 rounded bg-[#d7e3ef]"></span>
+<span class="mt-1 h-1 w-7 rounded bg-[#e1eaf3]"></span>
+<span class="mt-1 h-2 w-9 rounded border border-[#9abbd7]"></span>
+</div>
+<div class="flex-1">
+<div class="mb-1 h-2 w-12 rounded bg-[#c9d9e9]"></div>
+<div class="grid grid-cols-2 gap-1">
+<div class="rounded border border-[#e4edf6] bg-white p-1"><div class="h-1 w-4 rounded bg-[#dce6f1]"></div><div class="mt-1 h-2 w-5 rounded bg-[#95b5d5]"></div></div>
+<div class="rounded border border-[#e4edf6] bg-white p-1"><div class="h-1 w-4 rounded bg-[#dce6f1]"></div><div class="mt-1 h-2 w-5 rounded bg-[#95b5d5]"></div></div>
+<div class="rounded border border-[#e4edf6] bg-white p-1"><div class="h-1 w-4 rounded bg-[#dce6f1]"></div><div class="mt-1 h-2 w-5 rounded bg-[#95b5d5]"></div></div>
+<div class="rounded border border-[#e4edf6] bg-white p-1"><div class="h-1 w-4 rounded bg-[#dce6f1]"></div><div class="mt-1 h-2 w-5 rounded bg-[#95b5d5]"></div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-2 px-0.5">
+<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#eaf3fd] text-[11px] font-bold text-[#2c5c97]">5</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#284d73]">个人中心</p>
+<p class="truncate text-[10px] text-[#8aa0b5]">PersonalCenter</p>
+</div>
+<iconify-icon class="ml-auto shrink-0 text-[14px] text-[#a1b7cc] group-hover:text-[#2c5c97]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</div>
+</a>
+<div class="flex flex-col justify-between rounded-xl border border-dashed border-[#cfe0f0] bg-[#f3f9ff] p-3">
+<div>
+<div class="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-[#4e7295]">
+<iconify-icon class="text-[14px]" icon="solar:routing-2-linear"></iconify-icon>
+                  流程关联
+                </div>
+<a class="mb-1.5 flex items-center gap-1 rounded-md bg-white px-2 py-1.5 text-[10px] text-[#62809b] transition hover:text-[#2c5c97]" href="aid-apply.html">
+                  提交申请 <iconify-icon icon="solar:arrow-right-linear"></iconify-icon> 确认弹窗
+                </a>
+<a class="mb-1.5 flex items-center gap-1 rounded-md bg-white px-2 py-1.5 text-[10px] text-[#62809b] transition hover:text-[#2c5c97]" href="apply-status.html">
+                  提交申请 <iconify-icon icon="solar:arrow-right-linear"></iconify-icon> 申请进度页
+                </a>
+<a class="flex items-center gap-1 rounded-md bg-white px-2 py-1.5 text-[10px] text-[#62809b] transition hover:text-[#2c5c97]" href="personal-center.html">
+                  登录 <iconify-icon icon="solar:arrow-right-linear"></iconify-icon> 个人中心
+                </a>
+</div>
+<p class="mt-2 text-[9px] leading-relaxed text-[#91a8bc]">所有卡片均可点击直达对应界面。</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 管理后台 -->
+<section class="rounded-[26px] border border-white/90 bg-white/70 p-5 shadow-[0_24px_70px_-52px_rgba(32,76,128,0.62)] backdrop-blur-sm">
+<div class="mb-4 flex items-center justify-between gap-4 px-1">
+<div class="flex items-center gap-3">
+<span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e7eef7] text-[#294e78]">
+<iconify-icon class="text-[23px]" icon="solar:widget-4-bold-duotone"></iconify-icon>
+</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="rounded-md bg-[#1b3b60] px-2 py-0.5 text-[11px] font-bold tracking-wide text-white">P7 — P10</span>
+<h2 class="text-[21px] font-bold tracking-tight text-[#173f6c]">管理后台 <span class="text-[#2c5c97]">5 个页面</span></h2>
+</div>
+<p class="mt-1 text-[12px] text-[#7893ad]">深色顶栏与左侧导航，覆盖审批、资金与操作留痕</p>
+</div>
+</div>
+<span class="flex items-center gap-1.5 rounded-full bg-[#f1f7fe] px-3 py-1.5 text-[11px] font-medium text-[#6688a8]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#5d8fc2]"></span>运营工作台
+          </span>
+</div>
+<div class="rounded-2xl border border-[#dbe8f5] bg-[#f7fbff]/90 p-3">
+<div class="mb-2 flex items-center justify-between px-1">
+<span class="text-[11px] font-semibold tracking-wide text-[#7895b2]">后台业务链路</span>
+<div class="flex items-center gap-1.5 text-[10px] text-[#7895b2]">
+<a class="transition hover:text-[#2c5c97]" href="admin-login.html">后台登录</a>
+<iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+<a class="transition hover:text-[#2c5c97]" href="audit-list.html">申请审批</a>
+<span class="mx-1 h-3 w-px bg-[#d5e3f1]"></span>
+<a class="transition hover:text-[#2c5c97]" href="fund-account.html">资金台账</a>
+<iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+<a class="transition hover:text-[#2c5c97]" href="log-page.html">系统日志</a>
+<span class="mx-1 h-3 w-px bg-[#d5e3f1]"></span>
+<a class="transition hover:text-[#2c5c97]" href="report-chart.html">统计报表</a>
+</div>
+</div>
+<div class="flex items-stretch gap-1">
+<a class="card-lift group flex min-w-0 flex-1 flex-col rounded-xl border border-[#e2ebf5] bg-white p-2.5 shadow-[0_10px_24px_-22px_rgba(32,76,128,0.58)]" href="admin-login.html">
+<div class="relative h-[104px] overflow-hidden rounded-lg border border-[#dfe8f2] bg-[#f8fbfe] p-2">
+<div class="mb-2 flex items-center gap-1">
+<span class="h-1.5 w-1.5 rounded-full bg-[#ff8f86]"></span>
+<span class="h-1.5 w-1.5 rounded-full bg-[#f5cc6c]"></span>
+<span class="h-1.5 w-1.5 rounded-full bg-[#8ed0a0]"></span>
+</div>
+<div class="mx-auto mt-2 w-[78%] rounded-md border border-[#e2eaf4] bg-white p-2 shadow-sm">
+<div class="mini-line mx-auto mb-2 w-[62%] bg-[#c8d9ea]"></div>
+<div class="mb-1.5 h-3 rounded border border-[#dbe6f2] bg-[#fbfdff]"></div>
+<div class="mb-1.5 h-3 rounded border border-[#4e7fb4] bg-[#2c5c97]"></div>
+<div class="mb-1.5 h-3 rounded border border-[#dbe6f2] bg-[#fbfdff]"></div>
+<div class="h-3 rounded bg-[#2c5c97]"></div>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-2 px-0.5">
+<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#e8eff7] text-[11px] font-bold text-[#294e78]">1</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#284d73]">后台管理登录</p>
+<p class="truncate text-[10px] text-[#8aa0b5]">AdminLogin</p>
+</div>
+<iconify-icon class="ml-auto shrink-0 text-[14px] text-[#a1b7cc] group-hover:text-[#2c5c97]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</div>
+</a>
+<div class="flex w-6 shrink-0 flex-col items-center justify-center gap-1">
+<span class="text-[9px] font-medium text-[#8aa0b5]">登录</span>
+<iconify-icon class="text-[15px] text-[#7fa3c5]" icon="solar:arrow-right-linear"></iconify-icon>
+</div>
+<a class="card-lift group flex min-w-0 flex-1 flex-col rounded-xl border border-[#e2ebf5] bg-white p-2.5 shadow-[0_10px_24px_-22px_rgba(32,76,128,0.58)]" href="audit-list.html">
+<div class="relative h-[104px] overflow-hidden rounded-lg border border-[#dfe8f2] bg-white p-0">
+<div class="flex h-4 items-center gap-1 bg-[#122640] px-1.5">
+<span class="h-1 w-5 rounded bg-white/25"></span>
+<span class="h-1.5 w-7 rounded-sm bg-[#2f78b8]"></span>
+</div>
+<div class="flex h-[86px]">
+<div class="w-[24%] bg-[#172b43] p-1">
+<div class="mb-1 h-1 w-9 rounded bg-[#3a5a7b]"></div>
+<div class="mb-1 h-2 w-full rounded bg-[#2d6aa1]"></div>
+<div class="mb-1 h-1 w-9 rounded bg-[#34506d]"></div>
+<div class="mb-1 h-1 w-8 rounded bg-[#34506d]"></div>
+<div class="h-1 w-9 rounded bg-[#34506d]"></div>
+</div>
+<div class="flex-1 p-1.5">
+<div class="mb-1 flex items-center justify-between"><span class="h-1.5 w-10 rounded bg-[#c8d8e8]"></span><span class="h-2 w-6 rounded bg-[#2c5c97]"></span></div>
+<div class="overflow-hidden rounded-sm border border-[#e3ecf4]">
+<div class="grid grid-cols-4 bg-[#2c5c97] px-0.5 py-0.5 text-[4px] text-white"><span>编号</span><span>姓名</span><span>状态</span><span>操作</span></div>
+<div class="grid grid-cols-4 items-center border-b border-[#edf2f7] px-0.5 py-1 text-[4px] text-[#8aa0b5]"><span>1001</span><span>张</span><span class="w-fit rounded-full bg-amber-100 px-0.5 text-amber-600">初审</span><span class="w-fit border border-[#b9d2e8] px-0.5 text-[#2c5c97]">审批</span></div>
+<div class="grid grid-cols-4 items-center px-0.5 py-1 text-[4px] text-[#8aa0b5]"><span>1002</span><span>李</span><span class="w-fit rounded-full bg-emerald-100 px-0.5 text-emerald-600">通过</span><span class="w-fit border border-[#b9d2e8] px-0.5 text-[#2c5c97]">审批</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-2 px-0.5">
+<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#e8eff7] text-[11px] font-bold text-[#294e78]">2</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#284d73]">申请审批列表</p>
+<p class="truncate text-[10px] text-[#8aa0b5]">AuditList</p>
+</div>
+<iconify-icon class="ml-auto shrink-0 text-[14px] text-[#a1b7cc] group-hover:text-[#2c5c97]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</div>
+</a>
+<div class="flex w-6 shrink-0 flex-col items-center justify-center gap-1">
+<span class="text-[9px] font-medium text-[#8aa0b5]">审批</span>
+<iconify-icon class="text-[15px] text-[#7fa3c5]" icon="solar:arrow-right-linear"></iconify-icon>
+</div>
+<a class="card-lift group flex min-w-0 flex-1 flex-col rounded-xl border border-[#e2ebf5] bg-white p-2.5 shadow-[0_10px_24px_-22px_rgba(32,76,128,0.58)]" href="fund-account.html">
+<div class="relative h-[104px] overflow-hidden rounded-lg border border-[#dfe8f2] bg-[#fbfdff] p-0">
+<div class="flex h-4 items-center justify-between bg-[#122640] px-1.5">
+<div class="h-1 w-8 rounded bg-white/25"></div>
+<div class="h-1.5 w-5 rounded-sm bg-[#24577e]"></div>
+</div>
+<div class="p-2">
+<div class="mb-1.5 flex items-center justify-between"><span class="h-2 w-14 rounded bg-[#bfd3e5]"></span><span class="h-3 w-10 rounded bg-[#2c5c97]"></span></div>
+<div class="overflow-hidden rounded-sm border border-[#e2eaf3]">
+<div class="grid grid-cols-5 bg-[#2c5c97] px-0.5 py-0.5 text-[4px] text-white"><span>流水号</span><span>申请</span><span>金额</span><span>时间</span><span>逾期</span></div>
+<div class="grid grid-cols-5 items-center border-b border-[#edf2f7] px-0.5 py-1 text-[4px] text-[#8aa0b5]"><span>FL1001</span><span>SQ1001</span><span>2000</span><span>10-19</span><span class="w-fit rounded-full bg-emerald-100 px-0.5 text-emerald-600">否</span></div>
+<div class="grid grid-cols-5 items-center px-0.5 py-1 text-[4px] text-[#8aa0b5]"><span>FL1002</span><span>SQ1002</span><span>1500</span><span>10-18</span><span class="w-fit rounded-full bg-rose-100 px-0.5 text-rose-500">是</span></div>
+</div>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-2 px-0.5">
+<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#e8eff7] text-[11px] font-bold text-[#294e78]">3</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#284d73]">互助金资金台账</p>
+<p class="truncate text-[10px] text-[#8aa0b5]">FundAccount</p>
+</div>
+<iconify-icon class="ml-auto shrink-0 text-[14px] text-[#a1b7cc] group-hover:text-[#2c5c97]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</div>
+</a>
+</div>
+<div class="mt-2.5 grid grid-cols-3 gap-2">
+<a class="card-lift group flex min-w-0 flex-col rounded-xl border border-[#e2ebf5] bg-white p-2.5 shadow-[0_10px_24px_-22px_rgba(32,76,128,0.58)]" href="log-page.html">
+<div class="h-[80px] overflow-hidden rounded-lg border border-[#dfe8f2] bg-white p-0">
+<div class="flex h-4 items-center justify-between bg-[#122640] px-1.5">
+<span class="h-1 w-8 rounded bg-white/25"></span>
+<span class="h-1.5 w-7 rounded-sm bg-[#24577e]"></span>
+</div>
+<div class="p-1.5">
+<div class="mb-1 h-1.5 w-12 rounded bg-[#c4d7e8]"></div>
+<div class="overflow-hidden rounded-sm border border-[#e3ecf4]">
+<div class="grid grid-cols-4 bg-[#2c5c97] px-0.5 py-0.5 text-[4px] text-white"><span>日志</span><span>操作人</span><span>角色</span><span>时间</span></div>
+<div class="grid grid-cols-4 items-center border-b border-[#edf2f7] px-0.5 py-1 text-[4px] text-[#8aa0b5]"><span>1001</span><span><span class="rounded bg-[#4c8cd0] px-0.5 py-0.5 text-white">辅导员A</span></span><span>辅导员</span><span>10-19</span></div>
+<div class="grid grid-cols-4 items-center px-0.5 py-1 text-[4px] text-[#8aa0b5]"><span>1002</span><span><span class="rounded bg-emerald-100 px-0.5 py-0.5 text-emerald-600">学工B</span></span><span>学工</span><span>11:08</span></div>
+</div>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-2 px-0.5">
+<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#e8eff7] text-[11px] font-bold text-[#294e78]">4</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#284d73]">系统操作日志</p>
+<p class="truncate text-[10px] text-[#8aa0b5]">LogPage</p>
+</div>
+<iconify-icon class="ml-auto shrink-0 text-[14px] text-[#a1b7cc] group-hover:text-[#2c5c97]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</div>
+</a>
+<a class="card-lift group flex min-w-0 flex-col rounded-xl border border-[#e2ebf5] bg-white p-2.5 shadow-[0_10px_24px_-22px_rgba(32,76,128,0.58)]" href="report-chart.html">
+<div class="h-[80px] overflow-hidden rounded-lg border border-[#dfe8f2] bg-[#fbfdff] p-2">
+<div class="flex h-full items-end gap-1.5">
+<div class="flex-1">
+<div class="mb-1 h-1.5 w-9 rounded bg-[#c8d9e9]"></div>
+<div class="flex h-11 items-end gap-1.5 border-b border-[#dce8f4] px-1">
+<span class="w-2 rounded-t bg-[#c8dcf0]" style="height: 42%"></span>
+<span class="w-2 rounded-t bg-[#4e82b7]" style="height: 72%"></span>
+<span class="w-2 rounded-t bg-[#9ec2e2]" style="height: 54%"></span>
+<span class="w-2 rounded-t bg-[#2c5c97]" style="height: 88%"></span>
+<span class="w-2 rounded-t bg-[#bad5eb]" style="height: 64%"></span>
+</div>
+</div>
+<div class="flex h-9 w-9 items-center justify-center rounded-full border-[5px] border-[#e7f1fa] bg-[conic-gradient(#2c5c97_0_42%,#90b9dc_42%_72%,#d3e4f2_72%_100%)]">
+<span class="h-4 w-4 rounded-full bg-white"></span>
+</div>
+</div>
+</div>
+<div class="mt-2 flex items-center gap-2 px-0.5">
+<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#e8eff7] text-[11px] font-bold text-[#294e78]">5</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#284d73]">统计报表</p>
+<p class="truncate text-[10px] text-[#8aa0b5]">ReportChart</p>
+</div>
+<iconify-icon class="ml-auto shrink-0 text-[14px] text-[#a1b7cc] group-hover:text-[#2c5c97]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</div>
+</a>
+<div class="flex flex-col justify-between rounded-xl border border-dashed border-[#cfe0f0] bg-[#f3f9ff] p-3">
+<div>
+<div class="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-[#4e7295]">
+<iconify-icon class="text-[14px]" icon="solar:routing-2-linear"></iconify-icon>
+                  流程关联
+                </div>
+<a class="mb-1.5 flex items-center gap-1 rounded-md bg-white px-2 py-1.5 text-[10px] text-[#62809b] transition hover:text-[#2c5c97]" href="admin-login.html">
+                  后台登录 <iconify-icon icon="solar:arrow-right-linear"></iconify-icon> 申请审批列表
+                </a>
+<a class="mb-1.5 flex items-center gap-1 rounded-md bg-white px-2 py-1.5 text-[10px] text-[#62809b] transition hover:text-[#2c5c97]" href="audit-list.html">
+                  审批通过 <iconify-icon icon="solar:arrow-right-linear"></iconify-icon> 资金发放
+                </a>
+<a class="flex items-center gap-1 rounded-md bg-white px-2 py-1.5 text-[10px] text-[#62809b] transition hover:text-[#2c5c97]" href="log-page.html">
+                  资金导出 <iconify-icon icon="solar:arrow-right-linear"></iconify-icon> 操作日志
+                </a>
+</div>
+<p class="mt-2 text-[9px] leading-relaxed text-[#91a8bc]">报表视图复用了资金台账的数据结构。</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>

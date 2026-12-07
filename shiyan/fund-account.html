@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>互助金资金台账｜助学互助金管理后台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background-color: #f2f7fc;
+    }
+    .data-table th, .data-table td { border-right: 1px solid rgba(219, 231, 241, 0.8); }
+    .data-table th:last-child, .data-table td:last-child { border-right: 0; }
+    .nav-link { transition: background 150ms ease, color 150ms ease; }
+  </style>
+</head>
+<body class="min-h-screen text-[#213a54]">
+<header class="flex h-[72px] items-center bg-[#122640] text-white shadow-[0_8px_22px_-18px_rgba(8,26,46,0.8)]">
+<a class="flex h-full w-[244px] shrink-0 items-center gap-3 border-r border-white/10 px-6 transition hover:bg-white/5" href="overview.html">
+<span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2c5c97] text-white shadow-sm">
+<iconify-icon class="text-[21px]" icon="solar:hand-heart-bold-duotone"></iconify-icon>
+</span>
+<div class="min-w-0">
+<p class="truncate text-[14px] font-semibold tracking-wide">校园助学互助金</p>
+<p class="mt-0.5 text-[9px] tracking-[0.18em] text-[#8ca7c0]">ADMIN CONSOLE</p>
+</div>
+</a>
+<nav class="flex h-full flex-1 items-center gap-1 px-6">
+<a class="nav-link flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] hover:bg-white/5 hover:text-white" href="audit-list.html">
+<iconify-icon class="text-[18px]" icon="solar:clipboard-check-linear"></iconify-icon>
+        审批管理
+      </a>
+<a class="relative flex h-full items-center gap-2 bg-[#234e7b] px-5 text-[14px] font-semibold text-white" href="fund-account.html">
+<iconify-icon class="text-[18px]" icon="solar:wallet-money-bold-duotone"></iconify-icon>
+        资金台账
+        <span class="absolute inset-x-0 bottom-0 h-[3px] bg-[#74b3ee]"></span>
+</a>
+<a class="nav-link flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] hover:bg-white/5 hover:text-white" href="log-page.html">
+<iconify-icon class="text-[18px]" icon="solar:document-text-linear"></iconify-icon>
+        系统日志
+      </a>
+<a class="nav-link flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] hover:bg-white/5 hover:text-white" href="report-chart.html">
+<iconify-icon class="text-[18px]" icon="solar:chart-2-linear"></iconify-icon>
+        统计报表
+      </a>
+</nav>
+<div class="flex items-center gap-2 pr-6">
+<button aria-label="搜索" class="flex h-9 w-9 items-center justify-center rounded-lg text-[#b6c9da] transition hover:bg-white/10 hover:text-white" id="topSearchButton" type="button">
+<iconify-icon class="text-[20px]" icon="solar:magnifer-linear"></iconify-icon>
+</button>
+<button aria-label="通知" class="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#b6c9da] transition hover:bg-white/10 hover:text-white" id="notificationButton" type="button">
+<iconify-icon class="text-[20px]" icon="solar:bell-linear"></iconify-icon>
+<span class="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-rose-400 ring-2 ring-[#122640]"></span>
+</button>
+<span class="mx-2 h-6 w-px bg-white/[0.12]"></span>
+<button class="flex items-center gap-2.5 rounded-lg py-1 pl-1 pr-2 transition hover:bg-white/5" id="userMenuButton" type="button">
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#dbe7f2] text-[#42637f] ring-2 ring-white/[0.15]">
+<iconify-icon class="text-[21px]" icon="solar:user-rounded-bold"></iconify-icon>
+</span>
+<span class="text-left">
+<span class="block text-[12px] font-medium text-white">王老师</span>
+<span class="block text-[9px] text-[#8fa6bb]">辅导员</span>
+</span>
+<iconify-icon class="text-[13px] text-[#8fa6bb]" icon="solar:alt-arrow-down-linear"></iconify-icon>
+</button>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-72px)]">
+<aside class="flex w-[244px] shrink-0 flex-col bg-[#0d1d30] px-4 py-6 text-[#a9bdce]">
+<div class="mb-6 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/5 px-3.5 py-3">
+<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#254767] text-[#c2dcf2]">
+<iconify-icon class="text-[20px]" icon="solar:buildings-2-bold-duotone"></iconify-icon>
+</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#dce9f4]">学生工作部</p>
+<p class="mt-0.5 text-[9px] text-[#7f98ad]">2026 学年 · 助学中心</p>
+</div>
+<span class="ml-auto h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+</div>
+<p class="mb-2 px-3 text-[9px] font-semibold tracking-[0.18em] text-[#5f7b93]">业务工作台</p>
+<nav class="space-y-1">
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="audit-list.html">
+<iconify-icon class="text-[19px]" icon="solar:clipboard-check-linear"></iconify-icon>
+          申请审批
+          <span class="ml-auto rounded-full bg-white/[0.08] px-2 py-0.5 text-[10px] text-[#8fa7ba]">5</span>
+</a>
+<a class="flex h-11 items-center gap-3 rounded-lg bg-[#2c5c97] px-3.5 text-[13px] font-semibold text-white shadow-[0_8px_20px_-14px_rgba(0,0,0,0.9)]" href="fund-account.html">
+<iconify-icon class="text-[19px]" icon="solar:wallet-money-linear"></iconify-icon>
+          资金台账
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="log-page.html">
+<iconify-icon class="text-[19px]" icon="solar:document-text-linear"></iconify-icon>
+          系统日志
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="report-chart.html">
+<iconify-icon class="text-[19px]" icon="solar:chart-2-linear"></iconify-icon>
+          统计报表
+        </a>
+</nav>
+<p class="mb-2 mt-7 px-3 text-[9px] font-semibold tracking-[0.18em] text-[#5f7b93]">快捷入口</p>
+<nav class="space-y-1">
+<a class="flex h-10 items-center gap-3 rounded-lg px-3.5 text-[12px] transition hover:bg-white/[0.06] hover:text-white" href="student-login.html">
+<iconify-icon class="text-[18px]" icon="solar:user-rounded-linear"></iconify-icon>
+          学生端演示
+          <iconify-icon class="ml-auto text-[13px] text-[#617c93]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</a>
+<a class="flex h-10 items-center gap-3 rounded-lg px-3.5 text-[12px] transition hover:bg-white/[0.06] hover:text-white" href="overview.html">
+<iconify-icon class="text-[18px]" icon="solar:widget-4-linear"></iconify-icon>
+          原型总览
+          <iconify-icon class="ml-auto text-[13px] text-[#617c93]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</a>
+</nav>
+<div class="mt-auto rounded-xl border border-white/[0.08] bg-white/[0.04] p-3.5">
+<div class="flex items-center gap-2 text-[11px] font-medium text-[#bed2e2]">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          资金账户运行正常
+        </div>
+<p class="mt-2 text-[9px] leading-4 text-[#6d879d]">数据同步于 2026-10-26 03:45<br/>仅限校内授权人员访问</p>
+</div>
+</aside>
+<main class="min-w-0 flex-1 bg-[#f2f7fc] px-8 py-7">
+<div class="mx-auto max-w-[1500px]">
+<div class="mb-5 flex items-start justify-between gap-4">
+<div>
+<div class="mb-2 flex items-center gap-2 text-[11px] font-medium text-[#8ba1b5]">
+<span>资金管理</span>
+<iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+<span class="text-[#3f6e9c]">资金台账</span>
+</div>
+<h1 class="text-[27px] font-bold tracking-[-0.4px] text-[#1f3d59]">资金台账</h1>
+<p class="mt-1.5 text-[12px] text-[#839aad]">追踪互助金发放、回收与逾期状态，掌握资金闭环</p>
+</div>
+<span class="rounded-lg border border-white bg-white px-3.5 py-2 text-[12px] font-medium text-[#5f7a91] shadow-sm">FundAccount</span>
+</div>
+<section class="rounded-xl border border-white bg-white px-7 py-6 shadow-[0_14px_38px_-34px_rgba(26,57,92,0.5)]">
+<div class="mb-5 flex flex-wrap items-start justify-between gap-4">
+<div>
+<div class="flex items-center gap-2.5">
+<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#edf5fd] text-[#2c5c97]">
+<iconify-icon class="text-[20px]" icon="solar:chart-2-bold-duotone"></iconify-icon>
+</span>
+<div>
+<h2 class="text-[19px] font-bold tracking-tight text-[#274763]">互助金资金台账</h2>
+<p class="mt-0.5 text-[10px] text-[#91a6b8]">共 6 条发放记录 · 累计发放 ¥ 11,600 · 已收回 ¥ 6,226</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="hidden items-center gap-1.5 rounded-lg bg-[#f4f8fc] px-3 py-2 text-[10px] text-[#8199ad] xl:flex">
+<iconify-icon class="text-[14px]" icon="solar:refresh-circle-linear"></iconify-icon>
+                最近同步：2026-10-26 03:45
+              </span>
+<button class="inline-flex h-10 items-center gap-2 rounded-lg bg-[#234e7b] px-4 text-[12px] font-semibold text-white shadow-[0_8px_18px_-12px_rgba(35,78,123,0.78)] transition hover:bg-[#1b426a]" id="exportButton" type="button">
+<iconify-icon class="text-[17px]" icon="solar:download-minimalistic-linear"></iconify-icon>
+<span id="exportButtonText">导出台账报表</span>
+</button>
+</div>
+</div>
+<div class="overflow-hidden rounded-lg border border-[#dce7f1]">
+<table class="data-table w-full border-collapse text-center">
+<thead>
+<tr class="bg-[#2c5c97] text-white">
+<th class="h-[66px] px-4 text-[13px] font-semibold">发放流水号</th>
+<th class="h-[66px] px-4 text-[13px] font-semibold">关联申请编号</th>
+<th class="h-[66px] px-4 text-[13px] font-semibold">学生姓名</th>
+<th class="h-[66px] px-4 text-[13px] font-semibold">发放金额</th>
+<th class="h-[66px] px-4 text-[13px] font-semibold">发放时间</th>
+<th class="h-[66px] px-4 text-[13px] font-semibold">已收回金额</th>
+<th class="h-[66px] px-4 text-[13px] font-semibold">是否逾期</th>
+</tr>
+</thead>
+<tbody class="bg-white">
+<tr class="border-b border-[#e6eef6] transition hover:bg-[#f8fbfe]">
+<td class="h-[58px] px-4 text-[12px] font-medium text-[#2f4d68]">FL202610001</td>
+<td class="h-[58px] px-4 text-[12px] text-[#557089]">SQ202610001</td>
+<td class="h-[58px] px-4 text-[12px] text-[#38566f]">张同学</td>
+<td class="h-[58px] px-4 text-[12px] font-medium text-[#3a5a75]">2,000</td>
+<td class="h-[58px] px-4 text-[11px] text-[#718aa0]">2026-10-19</td>
+<td class="h-[58px] px-4 text-[12px] text-[#4b6a82]">668</td>
+<td class="h-[58px] px-4"><span class="inline-flex h-6 min-w-[42px] items-center justify-center rounded-md bg-[#a8efc6] px-2 text-[10px] font-semibold text-[#197045]">否</span></td>
+</tr>
+<tr class="border-b border-[#e6eef6] transition hover:bg-[#f8fbfe]">
+<td class="h-[58px] px-4 text-[12px] font-medium text-[#2f4d68]">FL202610002</td>
+<td class="h-[58px] px-4 text-[12px] text-[#557089]">SQ202610002</td>
+<td class="h-[58px] px-4 text-[12px] text-[#38566f]">李同学</td>
+<td class="h-[58px] px-4 text-[12px] font-medium text-[#3a5a75]">1,500</td>
+<td class="h-[58px] px-4 text-[11px] text-[#718aa0]">2026-10-18</td>
+<td class="h-[58px] px-4 text-[12px] text-[#4b6a82]">500</td>
+<td class="h-[58px] px-4"><span class="inline-flex h-6 min-w-[42px] items-center justify-center rounded-md bg-[#ffc5c5] px-2 text-[10px] font-semibold text-[#b33e3e]">是</span></td>
+</tr>
+<tr class="border-b border-[#e6eef6] transition hover:bg-[#f8fbfe]">
+<td class="h-[58px] px-4 text-[12px] font-medium text-[#2f4d68]">FL202610003</td>
+<td class="h-[58px] px-4 text-[12px] text-[#557089]">SQ202610003</td>
+<td class="h-[58px] px-4 text-[12px] text-[#38566f]">王同学</td>
+<td class="h-[58px] px-4 text-[12px] font-medium text-[#3a5a75]">3,000</td>
+<td class="h-[58px] px-4 text-[11px] text-[#718aa0]">2026-10-17</td>
+<td class="h-[58px] px-4 text-[12px] text-[#4b6a82]">3,000</td>
+<td class="h-[58px] px-4"><span class="inline-flex h-6 min-w-[42px] items-center justify-center rounded-md bg-[#a8efc6] px-2 text-[10px] font-semibold text-[#197045]">否</span></td>
+</tr>
+<tr class="border-b border-[#e6eef6] transition hover:bg-[#f8fbfe]">
+<td class="h-[58px] px-4 text-[12px] font-medium text-[#2f4d68]">FL202610004</td>
+<td class="h-[58px] px-4 text-[12px] text-[#557089]">SQ202610004</td>
+<td class="h-[58px] px-4 text-[12px] text-[#38566f]">赵同学</td>
+<td class="h-[58px] px-4 text-[12px] font-medium text-[#3a5a75]">800</td>
+<td class="h-[58px] px-4 text-[11px] text-[#718aa0]">2026-10-16</td>
+<td class="h-[58px] px-4 text-[12px] text-[#4b6a82]">0</td>
+<td class="h-[58px] px-4"><span class="inline-flex h-6 min-w-[42px] items-center justify-center rounded-md bg-[#ffc5c5] px-2 text-[10px] font-semibold text-[#b33e3e]">是</span></td>
+</tr>
+<tr class="border-b border-[#e6eef6] transition hover:bg-[#f8fbfe]">
+<td class="h-[58px] px-4 text-[12px] font-medium text-[#2f4d68]">FL202610005</td>
+<td class="h-[58px] px-4 text-[12px] text-[#557089]">SQ202610005</td>
+<td class="h-[58px] px-4 text-[12px] text-[#38566f]">刘同学</td>
+<td class="h-[58px] px-4 text-[12px] font-medium text-[#3a5a75]">2,500</td>
+<td class="h-[58px] px-4 text-[11px] text-[#718aa0]">2026-10-15</td>
+<td class="h-[58px] px-4 text-[12px] text-[#4b6a82]">1,250</td>
+<td class="h-[58px] px-4"><span class="inline-flex h-6 min-w-[42px] items-center justify-center rounded-md bg-[#a8efc6] px-2 text-[10px] font-semibold text-[#197045]">否</span></td>
+</tr>
+<tr class="transition hover:bg-[#f8fbfe]">
+<td class="h-[58px] px-4 text-[12px] font-medium text-[#2f4d68]">FL202610006</td>
+<td class="h-[58px] px-4 text-[12px] text-[#557089]">SQ202610006</td>
+<td class="h-[58px] px-4 text-[12px] text-[#38566f]">陈同学</td>
+<td class="h-[58px] px-4 text-[12px] font-medium text-[#3a5a75]">1,800</td>
+<td class="h-[58px] px-4 text-[11px] text-[#718aa0]">2026-10-14</td>
+<td class="h-[58px] px-4 text-[12px] text-[#4b6a82]">1,800</td>
+<td class="h-[58px] px-4"><span class="inline-flex h-6 min-w-[42px] items-center justify-center rounded-md bg-[#a8efc6] px-2 text-[10px] font-semibold text-[#197045]">否</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-[10px] text-[#96aabc]">
+<span class="flex items-center gap-1.5">
+<iconify-icon class="text-[13px]" icon="solar:info-circle-linear"></iconify-icon>
+              发放金额与已收回金额均以人民币元为单位
+            </span>
+<div class="flex items-center gap-2">
+<span>共 6 条记录 · 每页 10 条</span>
+<div class="flex items-center gap-1">
+<button class="pagination-button flex h-7 w-7 items-center justify-center rounded border border-[#dce7f1] bg-white text-[#a9bac8]" disabled="" type="button">
+<iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+</button>
+<button class="pagination-button flex h-7 w-7 items-center justify-center rounded bg-[#2c5c97] text-[10px] font-semibold text-white" type="button">1</button>
+<button class="pagination-button flex h-7 w-7 items-center justify-center rounded border border-[#dce7f1] bg-white text-[#a9bac8]" disabled="" type="button">
+<iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<div class="pointer-events-none fixed bottom-8 left-1/2 z-[60] hidden -translate-x-1/2 items-center gap-2 rounded-xl bg-[#122640] px-5 py-3 text-[12px] font-medium text-white shadow-xl" id="toast">
+<iconify-icon class="text-[17px]" icon="solar:check-circle-bold"></iconify-icon>
+<span id="toastText">操作成功</span>
+</div>
+<script>
+    const exportButton = document.getElementById('exportButton');
+    const exportButtonText = document.getElementById('exportButtonText');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    exportButton.addEventListener('click', () => {
+      exportButton.disabled = true;
+      exportButton.classList.add('cursor-wait', 'opacity-80');
+      exportButtonText.textContent = '正在生成…';
+
+      setTimeout(() => {
+        exportButton.disabled = false;
+        exportButton.classList.remove('cursor-wait', 'opacity-80');
+        exportButtonText.textContent = '导出台账报表';
+        showToast('资金台账报表已导出，共 6 条记录');
+      }, 750);
+    });
+
+    document.querySelectorAll('.pagination-button').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!button.disabled) showToast('当前已是第 1 页');
+      });
+    });
+
+    document.getElementById('topSearchButton').addEventListener('click', () => showToast('可使用导出功能获取完整台账'));
+    document.getElementById('notificationButton').addEventListener('click', () => showToast('暂无新的资金预警'));
+    document.getElementById('userMenuButton').addEventListener('click', () => showToast('当前登录：王老师 · 辅导员'));
+  </script>
+</body>
+</html>

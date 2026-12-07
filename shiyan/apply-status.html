@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>我的申请进度｜校园小额助学互助金平台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background-color: #edf6ff;
+    }
+    .data-table th, .data-table td { border-right: 1px solid rgba(211, 226, 239, 0.75); }
+    .data-table th:last-child, .data-table td:last-child { border-right: 0; }
+    .status-pill { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+  </style>
+</head>
+<body class="relative min-h-screen overflow-x-hidden text-[#1d3e61]">
+<div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_8%_10%,rgba(255,255,255,0.98),transparent_31%),radial-gradient(circle_at_92%_84%,rgba(180,212,241,0.45),transparent_34%),linear-gradient(126deg,#f7fbff_0%,#ebf5ff_54%,#f5faff_100%)]"></div>
+<div class="pointer-events-none fixed -right-20 top-24 -z-10 h-[430px] w-[430px] rounded-full bg-[#c3def7]/20 blur-3xl"></div>
+<header class="flex h-[72px] items-center bg-[#122640] text-white shadow-[0_8px_22px_-18px_rgba(8,26,46,0.8)]">
+<a class="flex h-full w-[244px] shrink-0 items-center gap-3 border-r border-white/10 px-6 transition hover:bg-white/5" href="overview.html">
+<span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2c5c97] text-white shadow-sm">
+<iconify-icon class="text-[21px]" icon="solar:hand-heart-bold-duotone"></iconify-icon>
+</span>
+<div class="min-w-0">
+<p class="truncate text-[14px] font-semibold tracking-wide">校园助学互助金</p>
+<p class="mt-0.5 text-[9px] tracking-[0.18em] text-[#8ca7c0]">STUDENT PORTAL</p>
+</div>
+</a>
+<nav class="flex h-full flex-1 items-center gap-1 px-6">
+<a class="flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] transition hover:bg-white/5 hover:text-white" href="aid-apply.html">
+<iconify-icon class="text-[18px]" icon="solar:document-add-linear"></iconify-icon>
+        提交申请
+      </a>
+<a class="relative flex h-full items-center gap-2 bg-[#234e7b] px-5 text-[14px] font-semibold text-white" href="apply-status.html">
+<iconify-icon class="text-[18px]" icon="solar:clipboard-list-bold-duotone"></iconify-icon>
+        进度查询
+        <span class="absolute inset-x-0 bottom-0 h-[3px] bg-[#74b3ee]"></span>
+</a>
+<a class="flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] transition hover:bg-white/5 hover:text-white" href="repay-record.html">
+<iconify-icon class="text-[18px]" icon="solar:wallet-money-linear"></iconify-icon>
+        还款记录
+      </a>
+<a class="flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] transition hover:bg-white/5 hover:text-white" href="personal-center.html">
+<iconify-icon class="text-[18px]" icon="solar:user-rounded-linear"></iconify-icon>
+        个人中心
+      </a>
+</nav>
+<div class="flex items-center gap-2 pr-6">
+<button aria-label="通知" class="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#b6c9da] transition hover:bg-white/10 hover:text-white" id="notificationButton" type="button">
+<iconify-icon class="text-[20px]" icon="solar:bell-linear"></iconify-icon>
+<span class="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-rose-400 ring-2 ring-[#122640]" id="notifBadge"></span>
+</button>
+<span class="mx-2 h-6 w-px bg-white/[0.12]"></span>
+<a class="flex items-center gap-2.5 rounded-lg py-1 pl-1 pr-2 transition hover:bg-white/5" href="personal-center.html">
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#dbe7f2] text-[#42637f] ring-2 ring-white/[0.15]">
+<iconify-icon class="text-[21px]" icon="solar:user-rounded-bold"></iconify-icon>
+</span>
+<span class="text-left">
+<span class="block text-[12px] font-medium text-white">张同学</span>
+<span class="block text-[9px] text-[#8fa6bb]">学号 20260001</span>
+</span>
+</a>
+</div>
+</header>
+<div class="absolute right-6 top-[64px] z-50 hidden w-[340px] overflow-hidden rounded-xl border border-[#e2ebf5] bg-white text-[#213a54] shadow-[0_24px_60px_-24px_rgba(16,43,71,0.45)]" id="notificationPanel">
+<div class="flex items-center justify-between border-b border-[#edf2f8] px-4 py-3">
+<span class="text-[13px] font-semibold text-[#274763]">消息通知</span>
+<button class="text-[11px] text-[#6d8ba7] transition hover:text-[#2c5c97]" id="markAllRead" type="button">全部标为已读</button>
+</div>
+<div class="max-h-[320px] divide-y divide-[#f0f5fa] overflow-y-auto">
+<div class="flex gap-3 px-4 py-3 transition hover:bg-[#f7fbfe]">
+<span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-500">
+<iconify-icon class="text-[17px]" icon="solar:check-circle-bold"></iconify-icon>
+</span>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-semibold text-[#2c4d6e]">审批结果通知</p>
+<p class="mt-0.5 text-[11px] leading-4 text-[#6b839a]">你的申请 SQ202610001 已通过辅导员审批</p>
+<p class="mt-1 text-[10px] text-[#9db2c4]">2026-10-24 14:30</p>
+</div>
+<span class="notif-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400"></span>
+</div>
+<div class="flex gap-3 px-4 py-3 transition hover:bg-[#f7fbfe]">
+<span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#eaf3fd] text-[#2c5c97]">
+<iconify-icon class="text-[17px]" icon="solar:wallet-money-bold"></iconify-icon>
+</span>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-semibold text-[#2c4d6e]">放款到账通知</p>
+<p class="mt-0.5 text-[11px] leading-4 text-[#6b839a]">互助金 ¥2,000 已发放至绑定校园卡账户</p>
+<p class="mt-1 text-[10px] text-[#9db2c4]">2026-10-22 09:15</p>
+</div>
+<span class="notif-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400"></span>
+</div>
+<div class="flex gap-3 px-4 py-3 transition hover:bg-[#f7fbfe]">
+<span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-500">
+<iconify-icon class="text-[17px]" icon="solar:alarm-clock-bold"></iconify-icon>
+</span>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-semibold text-[#2c4d6e]">还款提醒</p>
+<p class="mt-0.5 text-[11px] leading-4 text-[#6b839a]">第 2 期还款 ¥334 将于 2026-11-15 到期，请按时还款</p>
+<p class="mt-1 text-[10px] text-[#9db2c4]">2026-10-20 18:00</p>
+</div>
+<span class="notif-dot invisible mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400"></span>
+</div>
+</div>
+<a class="block border-t border-[#edf2f8] py-2.5 text-center text-[11px] font-medium text-[#6d8ba7] transition hover:text-[#2c5c97]" href="notice-list.html">查看全部消息</a>
+</div>
+<div class="flex min-h-[calc(100vh-72px)]">
+<aside class="flex w-[244px] shrink-0 flex-col bg-[#0d1d30] px-4 py-6 text-[#a9bdce]">
+<div class="mb-6 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/5 px-3.5 py-3">
+<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#254767] text-[#c2dcf2]">
+<iconify-icon class="text-[20px]" icon="solar:user-rounded-bold-duotone"></iconify-icon>
+</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#dce9f4]">张同学</p>
+<p class="mt-0.5 text-[9px] text-[#7f98ad]">计算机学院 · 软件工程</p>
+</div>
+<span class="ml-auto h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+</div>
+<p class="mb-2 px-3 text-[9px] font-semibold tracking-[0.18em] text-[#5f7b93]">学生服务</p>
+<nav class="space-y-1">
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="aid-apply.html">
+<iconify-icon class="text-[19px]" icon="solar:document-add-linear"></iconify-icon>
+          互助金申请
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg bg-[#2c5c97] px-3.5 text-[13px] font-semibold text-white shadow-[0_8px_20px_-14px_rgba(0,0,0,0.9)]" href="apply-status.html">
+<iconify-icon class="text-[19px]" icon="solar:clipboard-list-linear"></iconify-icon>
+          申请进度
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="repay-record.html">
+<iconify-icon class="text-[19px]" icon="solar:wallet-money-linear"></iconify-icon>
+          还款记录
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="personal-center.html">
+<iconify-icon class="text-[19px]" icon="solar:user-rounded-linear"></iconify-icon>
+          个人中心
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="notice-list.html">
+<iconify-icon class="text-[19px]" icon="solar:bell-linear"></iconify-icon>
+          消息通知
+          <span class="ml-auto rounded-full bg-rose-400/90 px-1.5 py-0.5 text-[9px] font-semibold text-white">2</span>
+        </a>
+</nav>
+<p class="mb-2 mt-7 px-3 text-[9px] font-semibold tracking-[0.18em] text-[#5f7b93]">快捷入口</p>
+<nav class="space-y-1">
+<a class="flex h-10 items-center gap-3 rounded-lg px-3.5 text-[12px] transition hover:bg-white/[0.06] hover:text-white" href="admin-login.html">
+<iconify-icon class="text-[18px]" icon="solar:clipboard-check-linear"></iconify-icon>
+          管理端演示
+          <iconify-icon class="ml-auto text-[13px] text-[#617c93]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</a>
+<a class="flex h-10 items-center gap-3 rounded-lg px-3.5 text-[12px] transition hover:bg-white/[0.06] hover:text-white" href="overview.html">
+<iconify-icon class="text-[18px]" icon="solar:widget-4-linear"></iconify-icon>
+          原型总览
+          <iconify-icon class="ml-auto text-[13px] text-[#617c93]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</a>
+</nav>
+<div class="mt-auto rounded-xl border border-white/[0.08] bg-white/[0.04] p-3.5">
+<div class="flex items-center gap-2 text-[11px] font-medium text-[#bed2e2]">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          平台服务正常
+        </div>
+<p class="mt-2 text-[9px] leading-4 text-[#6d879d]">数据同步 2026-10-26<br />信息仅用于校内助学审核</p>
+</div>
+</aside>
+<main class="min-w-0 flex-1 px-10 py-8">
+<header class="mb-8 flex flex-wrap items-end justify-between gap-5">
+<div>
+<div class="mb-3 flex items-center gap-2 text-[12px] font-medium text-[#7f98af]">
+<a class="transition hover:text-[#2c5c97]" href="personal-center.html">个人中心</a>
+<iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+<span class="text-[#2c5c97]">我的申请进度</span>
+</div>
+<h1 class="text-[42px] font-bold tracking-[-0.8px] text-[#1f3e60]">我的申请进度</h1>
+<p class="mt-2 text-[14px] text-[#8098ae]">查询助学互助金申请的审批状态与审核意见</p>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<a class="inline-flex h-10 items-center gap-2 rounded-lg border border-[#d1e0ed] bg-white/80 px-4 text-[13px] font-medium text-[#587692] transition hover:border-[#aec9df] hover:bg-white hover:text-[#2c5c97]" href="personal-center.html">
+<iconify-icon class="text-[17px]" icon="solar:user-rounded-linear"></iconify-icon>
+          个人中心
+        </a>
+<a class="inline-flex h-10 items-center gap-2 rounded-lg border border-[#d1e0ed] bg-white/80 px-4 text-[13px] font-medium text-[#587692] transition hover:border-[#aec9df] hover:bg-white hover:text-[#2c5c97]" href="repay-record.html">
+<iconify-icon class="text-[17px]" icon="solar:wallet-money-linear"></iconify-icon>
+          还款计划
+        </a>
+<a class="inline-flex h-10 items-center gap-2 rounded-lg bg-[#2c5c97] px-4 text-[13px] font-semibold text-white shadow-[0_10px_20px_-14px_rgba(44,92,151,0.82)] transition hover:bg-[#244f84]" href="aid-apply.html">
+<iconify-icon class="text-[17px]" icon="solar:add-circle-linear"></iconify-icon>
+          新增申请
+        </a>
+</div>
+</header>
+<section class="rounded-[26px] border border-white bg-white px-12 py-10 shadow-[0_34px_90px_-54px_rgba(36,75,118,0.48)]">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#edf5fd] text-[#2c5c97]">
+<iconify-icon class="text-[21px]" icon="solar:clipboard-list-bold-duotone"></iconify-icon>
+</span>
+<div>
+<h2 class="text-[18px] font-bold text-[#284a69]">申请记录</h2>
+<p class="mt-0.5 text-[11px] text-[#93a8ba]">共 3 条申请，最近更新于 2026-10-19 10:24</p>
+</div>
+</div>
+<div class="flex items-center gap-3 text-[11px] text-[#839bb0]">
+<span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-amber-400"></span>待审核</span>
+<span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>通过</span>
+<span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-rose-400"></span>驳回</span>
+</div>
+</div>
+<div class="overflow-hidden rounded-xl border border-[#dce7f2]">
+<table class="data-table w-full border-collapse text-center">
+<thead>
+<tr class="bg-[#2c5c97] text-white">
+<th class="h-[74px] px-5 text-[16px] font-semibold">申请编号</th>
+<th class="h-[74px] px-5 text-[16px] font-semibold">申请金额</th>
+<th class="h-[74px] px-5 text-[16px] font-semibold">提交时间</th>
+<th class="h-[74px] px-5 text-[16px] font-semibold">审批状态</th>
+<th class="h-[74px] px-5 text-[16px] font-semibold">审核备注</th>
+</tr>
+</thead>
+<tbody class="bg-white">
+<tr class="border-b border-[#e4edf5] transition hover:bg-[#f8fbfe]">
+<td class="h-[86px] px-5 text-[16px] font-medium text-[#263f58]">SQ202610001</td>
+<td class="h-[86px] px-5 text-[16px] text-[#3d5a74]">¥ 2,000</td>
+<td class="h-[86px] px-5 text-[15px] text-[#617b92]">2026-10-18</td>
+<td class="h-[86px] px-5">
+<span class="status-pill inline-flex h-8 min-w-[116px] items-center justify-center rounded-lg bg-[#fbd45a] px-3 text-[13px] font-semibold text-[#8a6200]">辅导员初审中</span>
+</td>
+<td class="h-[86px] px-5 text-[14px] text-[#8ca1b3]">—</td>
+</tr>
+<tr class="border-b border-[#e4edf5] transition hover:bg-[#f8fbfe]">
+<td class="h-[86px] px-5 text-[16px] font-medium text-[#263f58]">SQ202610002</td>
+<td class="h-[86px] px-5 text-[16px] text-[#3d5a74]">¥ 1,500</td>
+<td class="h-[86px] px-5 text-[15px] text-[#617b92]">2026-10-10</td>
+<td class="h-[86px] px-5">
+<span class="status-pill inline-flex h-8 min-w-[116px] items-center justify-center rounded-lg bg-[#a8efc6] px-3 text-[13px] font-semibold text-[#197045]">学工复审通过</span>
+</td>
+<td class="h-[86px] px-5 text-[14px] text-[#4e6a81]">同意发放互助金</td>
+</tr>
+<tr class="transition hover:bg-[#f8fbfe]">
+<td class="h-[86px] px-5 text-[16px] font-medium text-[#263f58]">SQ202609008</td>
+<td class="h-[86px] px-5 text-[16px] text-[#3d5a74]">¥ 800</td>
+<td class="h-[86px] px-5 text-[15px] text-[#617b92]">2026-09-20</td>
+<td class="h-[86px] px-5">
+<span class="status-pill inline-flex h-8 min-w-[116px] items-center justify-center rounded-lg bg-[#ffc7c7] px-3 text-[13px] font-semibold text-[#b64343]">审核驳回</span>
+</td>
+<td class="h-[86px] px-5 text-[14px] text-[#6b8195]">佐证材料不完整，请补充后重新提交</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#94a8ba]">
+<p class="flex items-center gap-1.5">
+<iconify-icon class="text-[15px]" icon="solar:info-circle-linear"></iconify-icon>
+          审批结果以学工系统最终记录为准，如有疑问请联系辅导员。
+        </p>
+<span>表格仅展示申请记录</span>
+</div>
+</section>
+<div class="mt-6 flex justify-center">
+<a class="inline-flex items-center gap-2 text-[13px] font-medium text-[#607f9c] transition hover:text-[#2c5c97]" href="personal-center.html">
+<iconify-icon class="text-[16px]" icon="solar:arrow-left-linear"></iconify-icon>
+        返回个人中心
+      </a>
+</div>
+</main>
+</div>
+<script>
+    const notifBtn = document.getElementById('notificationButton');
+    const notifPanel = document.getElementById('notificationPanel');
+    const notifBadge = document.getElementById('notifBadge');
+    notifBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifPanel.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!notifPanel.contains(e.target) && !notifBtn.contains(e.target)) notifPanel.classList.add('hidden');
+    });
+    document.getElementById('markAllRead').addEventListener('click', () => {
+      document.querySelectorAll('.notif-dot').forEach(d => d.classList.add('invisible'));
+      notifBadge.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>

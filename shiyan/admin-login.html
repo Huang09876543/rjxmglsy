@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>后台管理登录｜校园小额助学互助金平台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background-color: #edf6ff;
+    }
+    .login-card { box-shadow: 0 32px 90px -48px rgba(36, 75, 118, 0.46), 0 2px 8px rgba(64, 107, 150, 0.05); }
+    .form-input { transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease; }
+    .form-input:focus {
+      border-color: #2c5c97;
+      box-shadow: 0 0 0 3px rgba(44, 92, 151, 0.11);
+      background: #fff;
+      outline: none;
+    }
+    .role-option { transition: background 150ms ease, color 150ms ease; }
+  </style>
+</head>
+<body class="relative min-h-screen overflow-x-hidden text-[#1d3e61]">
+<div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_10%_12%,rgba(255,255,255,0.98),transparent_32%),radial-gradient(circle_at_90%_84%,rgba(181,213,242,0.46),transparent_34%),linear-gradient(126deg,#f7fbff_0%,#ebf5ff_54%,#f4faff_100%)]"></div>
+<div class="pointer-events-none fixed -left-20 bottom-[-100px] -z-10 h-[420px] w-[420px] rounded-full bg-[#c6e0f7]/20 blur-3xl"></div>
+<a class="absolute left-8 top-8 inline-flex items-center gap-2 rounded-xl border border-white/80 bg-white/70 px-4 py-2.5 text-[13px] font-medium text-[#557693] shadow-sm backdrop-blur transition hover:bg-white hover:text-[#2c5c97]" href="overview.html">
+<iconify-icon class="text-[16px]" icon="solar:arrow-left-linear"></iconify-icon>
+    返回方案总览
+  </a>
+<div class="absolute right-8 top-8 rounded-xl border border-white/90 bg-white/90 px-4 py-2.5 text-[14px] font-medium text-[#415f7d] shadow-[0_8px_24px_-16px_rgba(32,76,128,0.5)] backdrop-blur">
+    AdminLogin
+  </div>
+<main class="flex min-h-screen items-center justify-center px-6 py-24">
+<section class="login-card w-full max-w-[760px] rounded-[26px] border border-white bg-white px-14 py-11 sm:px-16">
+<div class="mb-8 text-center">
+<div class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eaf2fb] text-[#284f7a] ring-1 ring-[#d5e4f2]">
+<iconify-icon class="text-[27px]" icon="solar:shield-keyhole-bold-duotone"></iconify-icon>
+</div>
+<div class="mb-2 flex items-center justify-center gap-2">
+<span class="rounded-full bg-[#eef5fd] px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-[#5b80a0]">ADMIN CONSOLE</span>
+</div>
+<h1 class="text-[30px] font-bold tracking-[-0.5px] text-[#214f84]">助学互助金后台管理登录</h1>
+<p class="mt-3 text-[13px] text-[#8ba2b7]">请使用学工管理账号登录，处理申请审批与资金业务</p>
+</div>
+<form class="space-y-6" id="adminLoginForm" novalidate="">
+<div class="flex items-center gap-5">
+<label class="w-[82px] shrink-0 text-right text-[17px] font-semibold text-[#243f5c]" for="adminAccount">账号</label>
+<div class="relative flex-1">
+<input autocomplete="username" class="form-input h-[54px] w-full rounded-lg border border-[#cfe0ef] bg-[#fbfdff] px-4 text-[16px] text-[#264762] placeholder:text-[#aebfce]" id="adminAccount" placeholder="请输入账号" type="text" value="fdy001"/>
+</div>
+</div>
+<div class="flex items-start gap-5">
+<label class="flex h-[54px] w-[82px] shrink-0 items-center justify-end text-[17px] font-semibold text-[#243f5c]">角色</label>
+<div class="relative flex-1">
+<button aria-expanded="false" aria-haspopup="listbox" class="form-input flex h-[54px] w-full items-center justify-between rounded-lg border border-[#cfe0ef] bg-[#fbfdff] px-4 text-left text-[15px] text-[#2b445f] outline-none hover:border-[#aec9e1]" id="roleToggle" type="button">
+<span class="flex items-center gap-2">
+<iconify-icon class="text-[18px] text-[#6386a6]" icon="solar:user-id-linear"></iconify-icon>
+<span id="roleValue">辅导员</span>
+</span>
+<iconify-icon class="text-[18px] text-[#6d8ba7] transition-transform" icon="solar:alt-arrow-down-linear" id="roleChevron"></iconify-icon>
+</button>
+<div class="absolute left-0 top-[calc(100%+5px)] z-30 hidden w-full overflow-hidden rounded-lg border border-[#d4e2ee] bg-white p-1 shadow-[0_18px_42px_-20px_rgba(38,76,117,0.42)]" id="roleMenu">
+<button class="role-option flex w-full items-center justify-between rounded-md bg-[#2c5c97] px-3.5 py-3 text-left text-[14px] font-medium text-white" data-role="辅导员" type="button">
+<span class="flex items-center gap-2"><iconify-icon class="text-[17px]" icon="solar:user-speak-rounded-linear"></iconify-icon>辅导员</span>
+<iconify-icon class="text-[16px]" icon="solar:check-read-linear"></iconify-icon>
+</button>
+<button class="role-option flex w-full items-center justify-between rounded-md px-3.5 py-3 text-left text-[14px] text-[#405a74] hover:bg-[#eef5fc]" data-role="学工管理员" type="button">
+<span class="flex items-center gap-2"><iconify-icon class="text-[17px]" icon="solar:settings-minimalistic-linear"></iconify-icon>学工管理员</span>
+<iconify-icon class="hidden text-[16px]" icon="solar:check-read-linear"></iconify-icon>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<label class="w-[82px] shrink-0 text-right text-[17px] font-semibold text-[#243f5c]" for="adminPassword">密码</label>
+<div class="relative flex-1">
+<input autocomplete="current-password" class="form-input h-[54px] w-full rounded-lg border border-[#cfe0ef] bg-[#fbfdff] px-4 pr-12 text-[16px] text-[#264762] placeholder:text-[#aebfce]" id="adminPassword" placeholder="请输入密码" type="password" value="123456"/>
+<button aria-label="显示密码" class="absolute right-1.5 top-1.5 flex h-[42px] w-[42px] items-center justify-center rounded-md text-[#8da3b7] transition hover:bg-[#edf5fd] hover:text-[#2c5c97]" id="toggleAdminPassword" type="button">
+<iconify-icon class="text-[20px]" icon="solar:lock-password-linear" id="adminPasswordIcon"></iconify-icon>
+</button>
+</div>
+</div>
+<div class="hidden items-center gap-2 rounded-lg bg-rose-50 px-4 py-2.5 text-[12px] text-rose-600" id="adminError">
+<iconify-icon class="text-[16px]" icon="solar:danger-circle-linear"></iconify-icon>
+<span>请输入账号和密码后登录</span>
+</div>
+<div class="pt-4">
+<button class="flex h-[58px] w-full items-center justify-center gap-2 rounded-xl bg-[#2c5c97] text-[20px] font-semibold tracking-[0.3em] text-white shadow-[0_16px_26px_-18px_rgba(44,92,151,0.85)] transition hover:bg-[#244f84] active:scale-[0.995]" id="adminLoginButton" type="submit">
+<span id="adminLoginText">登录</span>
+</button>
+</div>
+</form>
+<div class="mt-6 flex items-center justify-between border-t border-[#edf3f9] pt-5 text-[12px] text-[#91a6ba]">
+<span class="inline-flex items-center gap-1.5"><iconify-icon class="text-[15px]" icon="solar:lock-keyhole-minimalistic-linear"></iconify-icon>操作将记录在系统日志中</span>
+<span>演示环境可直接登录</span>
+</div>
+</section>
+</main>
+<div class="pointer-events-none fixed bottom-8 left-1/2 z-50 hidden -translate-x-1/2 items-center gap-2 rounded-xl bg-[#173f6c] px-5 py-3 text-[13px] font-medium text-white shadow-xl" id="toast">
+<iconify-icon class="text-[18px]" icon="solar:check-circle-bold"></iconify-icon>
+<span id="toastText">登录成功</span>
+</div>
+<script>
+    const adminLoginForm = document.getElementById('adminLoginForm');
+    const adminAccount = document.getElementById('adminAccount');
+    const adminPassword = document.getElementById('adminPassword');
+    const adminError = document.getElementById('adminError');
+    const adminLoginButton = document.getElementById('adminLoginButton');
+    const adminLoginText = document.getElementById('adminLoginText');
+    const roleToggle = document.getElementById('roleToggle');
+    const roleMenu = document.getElementById('roleMenu');
+    const roleValue = document.getElementById('roleValue');
+    const roleChevron = document.getElementById('roleChevron');
+    const toggleAdminPassword = document.getElementById('toggleAdminPassword');
+    const adminPasswordIcon = document.getElementById('adminPasswordIcon');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 1800);
+    }
+
+    function closeRoleMenu() {
+      roleMenu.classList.add('hidden');
+      roleChevron.classList.remove('rotate-180');
+      roleToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    roleToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const open = roleMenu.classList.contains('hidden');
+      roleMenu.classList.toggle('hidden');
+      roleChevron.classList.toggle('rotate-180', open);
+      roleToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    document.querySelectorAll('.role-option').forEach((option) => {
+      option.addEventListener('click', () => {
+        roleValue.textContent = option.dataset.role;
+        document.querySelectorAll('.role-option').forEach((item) => {
+          item.classList.remove('bg-[#2c5c97]', 'text-white', 'font-medium');
+          item.classList.add('text-[#405a74]');
+          item.querySelector('iconify-icon:last-child').classList.add('hidden');
+        });
+        option.classList.remove('text-[#405a74]');
+        option.classList.add('bg-[#2c5c97]', 'text-white', 'font-medium');
+        option.querySelector('iconify-icon:last-child').classList.remove('hidden');
+        closeRoleMenu();
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!roleMenu.contains(event.target) && !roleToggle.contains(event.target)) closeRoleMenu();
+    });
+
+    toggleAdminPassword.addEventListener('click', () => {
+      const show = adminPassword.type === 'password';
+      adminPassword.type = show ? 'text' : 'password';
+      adminPasswordIcon.setAttribute('icon', show ? 'solar:eye-linear' : 'solar:lock-password-linear');
+      toggleAdminPassword.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+    });
+
+    adminLoginForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!adminAccount.value.trim() || !adminPassword.value.trim()) {
+        adminError.classList.remove('hidden');
+        adminError.classList.add('flex');
+        return;
+      }
+      adminError.classList.add('hidden');
+      adminError.classList.remove('flex');
+      adminLoginButton.disabled = true;
+      adminLoginButton.classList.add('cursor-wait', 'opacity-90');
+      adminLoginText.textContent = '正在登录…';
+      showToast('管理员身份验证通过');
+
+      setTimeout(() => {
+        window.location.href = 'audit-list.html';
+      }, 650);
+    });
+
+    [adminAccount, adminPassword].forEach((input) => {
+      input.addEventListener('input', () => {
+        adminError.classList.add('hidden');
+        adminError.classList.remove('flex');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>个人中心｜校园小额助学互助金平台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background-color: #edf6ff;
+    }
+    .metric-card { transition: border-color 160ms ease, background 160ms ease, transform 160ms ease; }
+    .metric-card:hover { border-color: #b9d3e9; background: #f8fbff; transform: translateY(-2px); }
+    .profile-input {
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .profile-input:focus {
+      border-color: #2c5c97;
+      box-shadow: 0 0 0 3px rgba(44, 92, 151, 0.1);
+      outline: none;
+    }
+    .modal-enter { animation: modalIn 180ms ease-out; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen overflow-x-hidden text-[#1d3e61]">
+<div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_9%_8%,rgba(255,255,255,0.98),transparent_31%),radial-gradient(circle_at_92%_82%,rgba(182,214,243,0.43),transparent_34%),linear-gradient(126deg,#f7fbff_0%,#ebf5ff_54%,#f5faff_100%)]"></div>
+<div class="pointer-events-none fixed -right-24 top-28 -z-10 h-[440px] w-[440px] rounded-full bg-[#c2ddf6]/20 blur-3xl"></div>
+<header class="flex h-[72px] items-center bg-[#122640] text-white shadow-[0_8px_22px_-18px_rgba(8,26,46,0.8)]">
+<a class="flex h-full w-[244px] shrink-0 items-center gap-3 border-r border-white/10 px-6 transition hover:bg-white/5" href="overview.html">
+<span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2c5c97] text-white shadow-sm">
+<iconify-icon class="text-[21px]" icon="solar:hand-heart-bold-duotone"></iconify-icon>
+</span>
+<div class="min-w-0">
+<p class="truncate text-[14px] font-semibold tracking-wide">校园助学互助金</p>
+<p class="mt-0.5 text-[9px] tracking-[0.18em] text-[#8ca7c0]">STUDENT PORTAL</p>
+</div>
+</a>
+<nav class="flex h-full flex-1 items-center gap-1 px-6">
+<a class="flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] transition hover:bg-white/5 hover:text-white" href="aid-apply.html">
+<iconify-icon class="text-[18px]" icon="solar:document-add-linear"></iconify-icon>
+        提交申请
+      </a>
+<a class="flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] transition hover:bg-white/5 hover:text-white" href="apply-status.html">
+<iconify-icon class="text-[18px]" icon="solar:clipboard-list-linear"></iconify-icon>
+        进度查询
+      </a>
+<a class="flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] transition hover:bg-white/5 hover:text-white" href="repay-record.html">
+<iconify-icon class="text-[18px]" icon="solar:wallet-money-linear"></iconify-icon>
+        还款记录
+      </a>
+<a class="relative flex h-full items-center gap-2 bg-[#234e7b] px-5 text-[14px] font-semibold text-white" href="personal-center.html">
+<iconify-icon class="text-[18px]" icon="solar:user-rounded-bold-duotone"></iconify-icon>
+        个人中心
+        <span class="absolute inset-x-0 bottom-0 h-[3px] bg-[#74b3ee]"></span>
+</a>
+</nav>
+<div class="flex items-center gap-2 pr-6">
+<button aria-label="通知" class="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#b6c9da] transition hover:bg-white/10 hover:text-white" id="notificationButton" type="button">
+<iconify-icon class="text-[20px]" icon="solar:bell-linear"></iconify-icon>
+<span class="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-rose-400 ring-2 ring-[#122640]" id="notifBadge"></span>
+</button>
+<span class="mx-2 h-6 w-px bg-white/[0.12]"></span>
+<a class="flex items-center gap-2.5 rounded-lg py-1 pl-1 pr-2 transition hover:bg-white/5" href="personal-center.html">
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#dbe7f2] text-[#42637f] ring-2 ring-white/[0.15]">
+<iconify-icon class="text-[21px]" icon="solar:user-rounded-bold"></iconify-icon>
+</span>
+<span class="text-left">
+<span class="block text-[12px] font-medium text-white">张同学</span>
+<span class="block text-[9px] text-[#8fa6bb]">学号 20260001</span>
+</span>
+</a>
+</div>
+</header>
+<div class="absolute right-6 top-[64px] z-50 hidden w-[340px] overflow-hidden rounded-xl border border-[#e2ebf5] bg-white text-[#213a54] shadow-[0_24px_60px_-24px_rgba(16,43,71,0.45)]" id="notificationPanel">
+<div class="flex items-center justify-between border-b border-[#edf2f8] px-4 py-3">
+<span class="text-[13px] font-semibold text-[#274763]">消息通知</span>
+<button class="text-[11px] text-[#6d8ba7] transition hover:text-[#2c5c97]" id="markAllRead" type="button">全部标为已读</button>
+</div>
+<div class="max-h-[320px] divide-y divide-[#f0f5fa] overflow-y-auto">
+<div class="flex gap-3 px-4 py-3 transition hover:bg-[#f7fbfe]">
+<span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-500">
+<iconify-icon class="text-[17px]" icon="solar:check-circle-bold"></iconify-icon>
+</span>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-semibold text-[#2c4d6e]">审批结果通知</p>
+<p class="mt-0.5 text-[11px] leading-4 text-[#6b839a]">你的申请 SQ202610001 已通过辅导员审批</p>
+<p class="mt-1 text-[10px] text-[#9db2c4]">2026-10-24 14:30</p>
+</div>
+<span class="notif-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400"></span>
+</div>
+<div class="flex gap-3 px-4 py-3 transition hover:bg-[#f7fbfe]">
+<span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#eaf3fd] text-[#2c5c97]">
+<iconify-icon class="text-[17px]" icon="solar:wallet-money-bold"></iconify-icon>
+</span>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-semibold text-[#2c4d6e]">放款到账通知</p>
+<p class="mt-0.5 text-[11px] leading-4 text-[#6b839a]">互助金 ¥2,000 已发放至绑定校园卡账户</p>
+<p class="mt-1 text-[10px] text-[#9db2c4]">2026-10-22 09:15</p>
+</div>
+<span class="notif-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400"></span>
+</div>
+<div class="flex gap-3 px-4 py-3 transition hover:bg-[#f7fbfe]">
+<span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-500">
+<iconify-icon class="text-[17px]" icon="solar:alarm-clock-bold"></iconify-icon>
+</span>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-semibold text-[#2c4d6e]">还款提醒</p>
+<p class="mt-0.5 text-[11px] leading-4 text-[#6b839a]">第 2 期还款 ¥334 将于 2026-11-15 到期，请按时还款</p>
+<p class="mt-1 text-[10px] text-[#9db2c4]">2026-10-20 18:00</p>
+</div>
+<span class="notif-dot invisible mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400"></span>
+</div>
+</div>
+<a class="block border-t border-[#edf2f8] py-2.5 text-center text-[11px] font-medium text-[#6d8ba7] transition hover:text-[#2c5c97]" href="notice-list.html">查看全部消息</a>
+</div>
+<div class="flex min-h-[calc(100vh-72px)]">
+<aside class="flex w-[244px] shrink-0 flex-col bg-[#0d1d30] px-4 py-6 text-[#a9bdce]">
+<div class="mb-6 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/5 px-3.5 py-3">
+<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#254767] text-[#c2dcf2]">
+<iconify-icon class="text-[20px]" icon="solar:user-rounded-bold-duotone"></iconify-icon>
+</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#dce9f4]">张同学</p>
+<p class="mt-0.5 text-[9px] text-[#7f98ad]">计算机学院 · 软件工程</p>
+</div>
+<span class="ml-auto h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+</div>
+<p class="mb-2 px-3 text-[9px] font-semibold tracking-[0.18em] text-[#5f7b93]">学生服务</p>
+<nav class="space-y-1">
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="aid-apply.html">
+<iconify-icon class="text-[19px]" icon="solar:document-add-linear"></iconify-icon>
+          互助金申请
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="apply-status.html">
+<iconify-icon class="text-[19px]" icon="solar:clipboard-list-linear"></iconify-icon>
+          申请进度
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="repay-record.html">
+<iconify-icon class="text-[19px]" icon="solar:wallet-money-linear"></iconify-icon>
+          还款记录
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg bg-[#2c5c97] px-3.5 text-[13px] font-semibold text-white shadow-[0_8px_20px_-14px_rgba(0,0,0,0.9)]" href="personal-center.html">
+<iconify-icon class="text-[19px]" icon="solar:user-rounded-linear"></iconify-icon>
+          个人中心
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="notice-list.html">
+<iconify-icon class="text-[19px]" icon="solar:bell-linear"></iconify-icon>
+          消息通知
+          <span class="ml-auto rounded-full bg-rose-400/90 px-1.5 py-0.5 text-[9px] font-semibold text-white">2</span>
+        </a>
+</nav>
+<p class="mb-2 mt-7 px-3 text-[9px] font-semibold tracking-[0.18em] text-[#5f7b93]">快捷入口</p>
+<nav class="space-y-1">
+<a class="flex h-10 items-center gap-3 rounded-lg px-3.5 text-[12px] transition hover:bg-white/[0.06] hover:text-white" href="admin-login.html">
+<iconify-icon class="text-[18px]" icon="solar:clipboard-check-linear"></iconify-icon>
+          管理端演示
+          <iconify-icon class="ml-auto text-[13px] text-[#617c93]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</a>
+<a class="flex h-10 items-center gap-3 rounded-lg px-3.5 text-[12px] transition hover:bg-white/[0.06] hover:text-white" href="overview.html">
+<iconify-icon class="text-[18px]" icon="solar:widget-4-linear"></iconify-icon>
+          原型总览
+          <iconify-icon class="ml-auto text-[13px] text-[#617c93]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</a>
+</nav>
+<div class="mt-auto rounded-xl border border-white/[0.08] bg-white/[0.04] p-3.5">
+<div class="flex items-center gap-2 text-[11px] font-medium text-[#bed2e2]">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          平台服务正常
+        </div>
+<p class="mt-2 text-[9px] leading-4 text-[#6d879d]">数据同步 2026-10-26<br />信息仅用于校内助学审核</p>
+</div>
+</aside>
+<main class="min-w-0 flex-1 px-10 py-8">
+<header class="mb-8 flex flex-wrap items-end justify-between gap-5">
+<div>
+<div class="mb-3 flex items-center gap-2 text-[12px] font-medium text-[#7f98af]">
+<span>学生服务</span>
+<iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+<span class="text-[#2c5c97]">个人中心</span>
+</div>
+<h1 class="text-[42px] font-bold tracking-[-0.8px] text-[#1f3e60]">个人中心</h1>
+<p class="mt-2 text-[14px] text-[#8098ae]">查看个人资料、互助金概览与还款信用情况</p>
+</div>
+<div class="flex items-center gap-2">
+<a class="inline-flex h-10 items-center gap-2 rounded-lg border border-[#d1e0ed] bg-white/80 px-4 text-[13px] font-medium text-[#587692] transition hover:border-[#aec9df] hover:bg-white hover:text-[#2c5c97]" href="apply-status.html">
+<iconify-icon class="text-[17px]" icon="solar:clipboard-list-linear"></iconify-icon>
+          申请进度
+        </a>
+<a class="inline-flex h-10 items-center gap-2 rounded-lg border border-[#d1e0ed] bg-white/80 px-4 text-[13px] font-medium text-[#587692] transition hover:border-[#aec9df] hover:bg-white hover:text-[#2c5c97]" href="repay-record.html">
+<iconify-icon class="text-[17px]" icon="solar:wallet-money-linear"></iconify-icon>
+          还款记录
+        </a>
+</div>
+</header>
+<div class="grid grid-cols-1 items-start gap-6 xl:grid-cols-[380px_minmax(0,1fr)]">
+<aside class="rounded-[24px] border border-white bg-white px-8 py-8 shadow-[0_30px_80px_-52px_rgba(36,75,118,0.45)]">
+<div class="flex flex-col items-center border-b border-[#edf3f8] pb-7">
+<div class="relative mb-4 flex h-[116px] w-[116px] items-center justify-center rounded-full bg-[#dce6f1] ring-8 ring-[#f5f9fd]">
+<iconify-icon class="text-[54px] text-[#9eb2c5]" icon="solar:user-rounded-bold"></iconify-icon>
+<span class="absolute bottom-1.5 right-1.5 h-5 w-5 rounded-full border-[3px] border-white bg-emerald-400"></span>
+</div>
+<h2 class="text-[25px] font-bold tracking-wide text-[#264563]">张同学</h2>
+<p class="mt-1 text-[12px] text-[#8da4b8]">2026 级 · 软件工程</p>
+<span class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#edf5fd] px-3 py-1 text-[11px] font-medium text-[#5179a0]">
+<iconify-icon class="text-[14px]" icon="solar:verified-check-bold"></iconify-icon>
+            在校生认证
+          </span>
+</div>
+<div class="space-y-4 py-7 text-[15px]">
+<div class="flex items-center">
+<span class="w-[56px] shrink-0 text-[#8aa0b4]">姓名</span>
+<span class="font-medium text-[#315170]">张同学</span>
+</div>
+<div class="flex items-center">
+<span class="w-[56px] shrink-0 text-[#8aa0b4]">学号</span>
+<span class="font-medium text-[#315170]">20260001</span>
+</div>
+<div class="flex items-center">
+<span class="w-[56px] shrink-0 text-[#8aa0b4]">学院</span>
+<span class="font-medium text-[#315170]">计算机学院</span>
+</div>
+<div class="flex items-center">
+<span class="w-[56px] shrink-0 text-[#8aa0b4]">专业</span>
+<span class="font-medium text-[#315170]">软件工程</span>
+</div>
+</div>
+<button class="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#4f86bd] bg-white text-[15px] font-medium text-[#2c5c97] transition hover:bg-[#f0f7fe]" id="editProfileButton" type="button">
+<iconify-icon class="text-[17px]" icon="solar:pen-new-square-linear"></iconify-icon>
+          修改信息
+        </button>
+</aside>
+<div class="space-y-6">
+<section class="rounded-[24px] border border-white bg-white px-9 py-8 shadow-[0_30px_80px_-52px_rgba(36,75,118,0.45)]">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+<div>
+<h2 class="text-[22px] font-bold text-[#254665]">互助金概览</h2>
+<p class="mt-1 text-[12px] text-[#93a8ba]">截至 2026-10-26 的账户数据</p>
+</div>
+<div class="flex items-center gap-2">
+<a class="inline-flex items-center gap-1 text-[12px] font-medium text-[#5e7f9c] transition hover:text-[#2c5c97]" href="apply-status.html">
+                查看申请
+                <iconify-icon class="text-[14px]" icon="solar:arrow-right-linear"></iconify-icon>
+</a>
+<span class="h-3.5 w-px bg-[#d7e3ef]"></span>
+<a class="inline-flex items-center gap-1 text-[12px] font-medium text-[#5e7f9c] transition hover:text-[#2c5c97]" href="repay-record.html">
+                查看还款
+                <iconify-icon class="text-[14px]" icon="solar:arrow-right-linear"></iconify-icon>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 2xl:grid-cols-4">
+<a class="metric-card rounded-xl border border-[#edf2f7] bg-[#f8fbfe] p-5" href="apply-status.html">
+<div class="flex items-center gap-2 text-[13px] font-medium text-[#567590]">
+<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e8f2fd] text-[#2c5c97]">
+<iconify-icon class="text-[19px]" icon="solar:documents-bold-duotone"></iconify-icon>
+</span>
+                累计申请次数
+              </div>
+<p class="mt-4 text-[30px] font-bold tracking-tight text-[#244b72]">3<span class="ml-1 text-[14px] font-medium text-[#68849c]">次</span></p>
+</a>
+<a class="metric-card rounded-xl border border-[#edf2f7] bg-[#f8fbfe] p-5" href="repay-record.html">
+<div class="flex items-center gap-2 text-[13px] font-medium text-[#567590]">
+<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#eaf4fd] text-[#3f79ae]">
+<iconify-icon class="text-[19px]" icon="solar:card-recive-bold-duotone"></iconify-icon>
+</span>
+                正在还款笔数
+              </div>
+<p class="mt-4 text-[30px] font-bold tracking-tight text-[#244b72]">1<span class="ml-1 text-[14px] font-medium text-[#68849c]">笔</span></p>
+</a>
+<a class="metric-card rounded-xl border border-[#edf2f7] bg-[#f8fbfe] p-5" href="repay-record.html">
+<div class="flex items-center gap-2 text-[13px] font-medium text-[#567590]">
+<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e9f6f1] text-[#3b8b71]">
+<iconify-icon class="text-[19px]" icon="solar:check-circle-bold-duotone"></iconify-icon>
+</span>
+                已结清笔数
+              </div>
+<p class="mt-4 text-[30px] font-bold tracking-tight text-[#244b72]">2<span class="ml-1 text-[14px] font-medium text-[#68849c]">笔</span></p>
+</a>
+<div class="metric-card rounded-xl border border-[#edf2f7] bg-[#f8fbfe] p-5">
+<div class="flex items-center gap-2 text-[13px] font-medium text-[#567590]">
+<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fbf3e6] text-[#b8842e]">
+<iconify-icon class="text-[19px]" icon="solar:danger-triangle-bold-duotone"></iconify-icon>
+</span>
+                是否逾期
+              </div>
+<p class="mt-4 text-[30px] font-bold tracking-tight text-[#244b72]">否</p>
+</div>
+</div>
+<div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e3edf6] bg-[#f9fcff] px-4 py-3">
+<div class="flex items-center gap-2 text-[12px] text-[#66839c]">
+<iconify-icon class="text-[17px] text-[#5e8ab2]" icon="solar:calendar-date-linear"></iconify-icon>
+              下一还款日：<b class="font-semibold text-[#345a7e]">2026-11-20</b>
+<span class="mx-1 h-3 w-px bg-[#d4e2ee]"></span>
+              应还金额：<b class="font-semibold text-[#345a7e]">¥ 334</b>
+</div>
+<a class="inline-flex items-center gap-1 text-[12px] font-semibold text-[#2c5c97] transition hover:text-[#1f4773]" href="repay-record.html">
+              去还款
+              <iconify-icon class="text-[14px]" icon="solar:arrow-right-linear"></iconify-icon>
+</a>
+</div>
+</section>
+<section class="rounded-[24px] border border-white bg-white px-9 py-7 shadow-[0_30px_80px_-52px_rgba(36,75,118,0.45)]">
+<div class="flex items-center gap-2.5">
+<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#eef5fc] text-[#4575a2]">
+<iconify-icon class="text-[19px]" icon="solar:notebook-bold-duotone"></iconify-icon>
+</span>
+<h2 class="text-[20px] font-bold text-[#254665]">注意事项</h2>
+</div>
+<div class="mt-5 grid grid-cols-1 gap-x-8 gap-y-3.5 text-[13px] leading-6 text-[#617e97] 2xl:grid-cols-2">
+<div class="flex items-start gap-2.5">
+<span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6e9cc6]"></span>
+<p>申请信息须真实有效，佐证材料不完整可能导致审批驳回。</p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6e9cc6]"></span>
+<p>请于每月还款日前确保绑定的校园银行卡余额充足。</p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6e9cc6]"></span>
+<p>逾期记录将同步至学院资助档案，并影响后续申请额度。</p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6e9cc6]"></span>
+<p>如遇特殊情况，请及时联系辅导员或学工管理员说明。</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<!-- 修改信息弹窗 -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-[#102b47]/35 p-6 backdrop-blur-[2px]" id="profileModal">
+<div class="modal-enter w-full max-w-[520px] overflow-hidden rounded-2xl border border-white bg-white shadow-[0_30px_80px_-28px_rgba(13,39,67,0.52)]">
+<div class="flex items-center justify-between border-b border-[#edf2f7] px-6 py-4">
+<h2 class="text-[18px] font-bold text-[#263f58]">修改信息</h2>
+<button aria-label="关闭修改信息弹窗" class="flex h-8 w-8 items-center justify-center rounded-md text-[#91a4b7] transition hover:bg-[#f2f7fb] hover:text-[#2c5c97]" id="profileModalClose" type="button">
+<iconify-icon class="text-[21px]" icon="solar:close-circle-linear"></iconify-icon>
+</button>
+</div>
+<form class="px-7 py-6" id="profileForm">
+<div>
+<label class="mb-2 block text-[13px] font-semibold text-[#3d5b77]" for="phoneInput">手机号</label>
+<div class="relative">
+<input class="profile-input h-12 w-full rounded-lg border border-[#d4e1ed] bg-[#fbfdff] px-4 pr-11 text-[14px] text-[#304d68] placeholder:text-[#a5b5c4]" id="phoneInput" placeholder="请输入手机号" type="tel" value="13800138000"/>
+<iconify-icon class="absolute right-4 top-1/2 -translate-y-1/2 text-[19px] text-[#9bb0c2]" icon="solar:smartphone-linear"></iconify-icon>
+</div>
+<p class="mt-1.5 hidden text-[11px] text-rose-500" id="phoneError">请输入 11 位有效手机号</p>
+</div>
+<div class="mt-5">
+<label class="mb-2 block text-[13px] font-semibold text-[#3d5b77]" for="bankInput">银行卡号</label>
+<div class="relative">
+<input class="profile-input h-12 w-full rounded-lg border border-[#d4e1ed] bg-[#fbfdff] px-4 pr-11 text-[14px] tracking-[0.04em] text-[#304d68] placeholder:text-[#a5b5c4]" id="bankInput" placeholder="请输入银行卡号" type="text" value="6222021001123456"/>
+<iconify-icon class="absolute right-4 top-1/2 -translate-y-1/2 text-[19px] text-[#9bb0c2]" icon="solar:card-linear"></iconify-icon>
+</div>
+<p class="mt-1.5 hidden text-[11px] text-rose-500" id="bankError">请输入至少 16 位银行卡号</p>
+</div>
+<div class="mt-5 flex items-start gap-2 rounded-lg bg-[#f5faff] px-3 py-2.5 text-[11px] leading-5 text-[#83a0b7]">
+<iconify-icon class="mt-0.5 text-[14px]" icon="solar:shield-check-linear"></iconify-icon>
+          银行卡仅用于互助金发放与还款扣款，请确认信息无误。
+        </div>
+<div class="mt-6 flex gap-3">
+<button class="h-11 flex-1 rounded-lg bg-[#2c5c97] text-[14px] font-semibold text-white transition hover:bg-[#244f84]" id="profileSave" type="submit">保存</button>
+<button class="h-11 flex-1 rounded-lg border border-[#d3dee9] bg-white text-[14px] font-medium text-[#5a7388] transition hover:bg-[#f8fbfd]" id="profileCancel" type="button">取消</button>
+</div>
+</form>
+</div>
+</div>
+<div class="pointer-events-none fixed bottom-8 left-1/2 z-[60] hidden -translate-x-1/2 items-center gap-2 rounded-xl bg-[#173f6c] px-5 py-3 text-[13px] font-medium text-white shadow-xl" id="toast">
+<iconify-icon class="text-[18px]" icon="solar:check-circle-bold"></iconify-icon>
+<span id="toastText">信息已保存</span>
+</div>
+<script>
+    const profileModal = document.getElementById('profileModal');
+    const editProfileButton = document.getElementById('editProfileButton');
+    const profileModalClose = document.getElementById('profileModalClose');
+    const profileCancel = document.getElementById('profileCancel');
+    const profileForm = document.getElementById('profileForm');
+    const phoneInput = document.getElementById('phoneInput');
+    const bankInput = document.getElementById('bankInput');
+    const phoneError = document.getElementById('phoneError');
+    const bankError = document.getElementById('bankError');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2000);
+    }
+
+    function openProfileModal() {
+      profileModal.classList.remove('hidden');
+      profileModal.classList.add('flex');
+      phoneInput.value = '13800138000';
+      bankInput.value = '6222021001123456';
+      phoneError.classList.add('hidden');
+      bankError.classList.add('hidden');
+    }
+
+    function closeProfileModal() {
+      profileModal.classList.add('hidden');
+      profileModal.classList.remove('flex');
+    }
+
+    editProfileButton.addEventListener('click', openProfileModal);
+    profileModalClose.addEventListener('click', closeProfileModal);
+    profileCancel.addEventListener('click', closeProfileModal);
+    profileModal.addEventListener('click', (event) => {
+      if (event.target === profileModal) closeProfileModal();
+    });
+
+    profileForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const phone = phoneInput.value.replace(/\s/g, '');
+      const bank = bankInput.value.replace(/\s/g, '');
+      const phoneValid = /^1\d{10}$/.test(phone);
+      const bankValid = /^\d{16,19}$/.test(bank);
+
+      phoneError.classList.toggle('hidden', phoneValid);
+      bankError.classList.toggle('hidden', bankValid);
+      phoneInput.classList.toggle('border-rose-300', !phoneValid);
+      bankInput.classList.toggle('border-rose-300', !bankValid);
+
+      if (!phoneValid || !bankValid) return;
+
+      closeProfileModal();
+      showToast('个人信息已保存');
+    });
+
+    [phoneInput, bankInput].forEach((input) => {
+      input.addEventListener('input', () => {
+        input.classList.remove('border-rose-300');
+        if (input === phoneInput) phoneError.classList.add('hidden');
+        else bankError.classList.add('hidden');
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !profileModal.classList.contains('hidden')) closeProfileModal();
+    });
+  </script>
+<script>
+    const notifBtn = document.getElementById('notificationButton');
+    const notifPanel = document.getElementById('notificationPanel');
+    const notifBadge = document.getElementById('notifBadge');
+    notifBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifPanel.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!notifPanel.contains(e.target) && !notifBtn.contains(e.target)) notifPanel.classList.add('hidden');
+    });
+    document.getElementById('markAllRead').addEventListener('click', () => {
+      document.querySelectorAll('.notif-dot').forEach(d => d.classList.add('invisible'));
+      notifBadge.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>

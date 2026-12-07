@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>系统操作日志｜助学互助金管理后台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background-color: #f2f7fc;
+    }
+    .data-table th, .data-table td { border-right: 1px solid rgba(219, 231, 241, 0.8); }
+    .data-table th:last-child, .data-table td:last-child { border-right: 0; }
+    .nav-link { transition: background 150ms ease, color 150ms ease; }
+  </style>
+</head>
+<body class="min-h-screen text-[#213a54]">
+<header class="flex h-[72px] items-center bg-[#122640] text-white shadow-[0_8px_22px_-18px_rgba(8,26,46,0.8)]">
+<a class="flex h-full w-[244px] shrink-0 items-center gap-3 border-r border-white/10 px-6 transition hover:bg-white/5" href="overview.html">
+<span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2c5c97] text-white shadow-sm">
+<iconify-icon class="text-[21px]" icon="solar:hand-heart-bold-duotone"></iconify-icon>
+</span>
+<div class="min-w-0">
+<p class="truncate text-[14px] font-semibold tracking-wide">校园助学互助金</p>
+<p class="mt-0.5 text-[9px] tracking-[0.18em] text-[#8ca7c0]">ADMIN CONSOLE</p>
+</div>
+</a>
+<nav class="flex h-full flex-1 items-center gap-1 px-6">
+<a class="nav-link flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] hover:bg-white/5 hover:text-white" href="audit-list.html">
+<iconify-icon class="text-[18px]" icon="solar:clipboard-check-linear"></iconify-icon>
+        审批管理
+      </a>
+<a class="nav-link flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] hover:bg-white/5 hover:text-white" href="fund-account.html">
+<iconify-icon class="text-[18px]" icon="solar:wallet-money-linear"></iconify-icon>
+        资金台账
+      </a>
+<a class="relative flex h-full items-center gap-2 bg-[#234e7b] px-5 text-[14px] font-semibold text-white" href="log-page.html">
+<iconify-icon class="text-[18px]" icon="solar:document-text-bold-duotone"></iconify-icon>
+        系统日志
+        <span class="absolute inset-x-0 bottom-0 h-[3px] bg-[#74b3ee]"></span>
+</a>
+<a class="nav-link flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] hover:bg-white/5 hover:text-white" href="report-chart.html">
+<iconify-icon class="text-[18px]" icon="solar:chart-2-linear"></iconify-icon>
+        统计报表
+      </a>
+</nav>
+<div class="flex items-center gap-2 pr-6">
+<button aria-label="搜索" class="flex h-9 w-9 items-center justify-center rounded-lg text-[#b6c9da] transition hover:bg-white/10 hover:text-white" id="topSearchButton" type="button">
+<iconify-icon class="text-[20px]" icon="solar:magnifer-linear"></iconify-icon>
+</button>
+<button aria-label="通知" class="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#b6c9da] transition hover:bg-white/10 hover:text-white" id="notificationButton" type="button">
+<iconify-icon class="text-[20px]" icon="solar:bell-linear"></iconify-icon>
+<span class="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-rose-400 ring-2 ring-[#122640]"></span>
+</button>
+<span class="mx-2 h-6 w-px bg-white/[0.12]"></span>
+<button class="flex items-center gap-2.5 rounded-lg py-1 pl-1 pr-2 transition hover:bg-white/5" id="userMenuButton" type="button">
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#dbe7f2] text-[#42637f] ring-2 ring-white/[0.15]">
+<iconify-icon class="text-[21px]" icon="solar:user-rounded-bold"></iconify-icon>
+</span>
+<span class="text-left">
+<span class="block text-[12px] font-medium text-white">王老师</span>
+<span class="block text-[9px] text-[#8fa6bb]">辅导员</span>
+</span>
+<iconify-icon class="text-[13px] text-[#8fa6bb]" icon="solar:alt-arrow-down-linear"></iconify-icon>
+</button>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-72px)]">
+<aside class="flex w-[244px] shrink-0 flex-col bg-[#0d1d30] px-4 py-6 text-[#a9bdce]">
+<div class="mb-6 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/5 px-3.5 py-3">
+<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#254767] text-[#c2dcf2]">
+<iconify-icon class="text-[20px]" icon="solar:buildings-2-bold-duotone"></iconify-icon>
+</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#dce9f4]">学生工作部</p>
+<p class="mt-0.5 text-[9px] text-[#7f98ad]">2026 学年 · 助学中心</p>
+</div>
+<span class="ml-auto h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+</div>
+<p class="mb-2 px-3 text-[9px] font-semibold tracking-[0.18em] text-[#5f7b93]">业务工作台</p>
+<nav class="space-y-1">
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="audit-list.html">
+<iconify-icon class="text-[19px]" icon="solar:clipboard-check-linear"></iconify-icon>
+          申请审批
+          <span class="ml-auto rounded-full bg-white/[0.08] px-2 py-0.5 text-[10px] text-[#8fa7ba]">5</span>
+</a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="fund-account.html">
+<iconify-icon class="text-[19px]" icon="solar:wallet-money-linear"></iconify-icon>
+          资金台账
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg bg-[#2c5c97] px-3.5 text-[13px] font-semibold text-white shadow-[0_8px_20px_-14px_rgba(0,0,0,0.9)]" href="log-page.html">
+<iconify-icon class="text-[19px]" icon="solar:document-text-linear"></iconify-icon>
+          系统日志
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="report-chart.html">
+<iconify-icon class="text-[19px]" icon="solar:chart-2-linear"></iconify-icon>
+          统计报表
+        </a>
+</nav>
+<p class="mb-2 mt-7 px-3 text-[9px] font-semibold tracking-[0.18em] text-[#5f7b93]">快捷入口</p>
+<nav class="space-y-1">
+<a class="flex h-10 items-center gap-3 rounded-lg px-3.5 text-[12px] transition hover:bg-white/[0.06] hover:text-white" href="student-login.html">
+<iconify-icon class="text-[18px]" icon="solar:user-rounded-linear"></iconify-icon>
+          学生端演示
+          <iconify-icon class="ml-auto text-[13px] text-[#617c93]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</a>
+<a class="flex h-10 items-center gap-3 rounded-lg px-3.5 text-[12px] transition hover:bg-white/[0.06] hover:text-white" href="overview.html">
+<iconify-icon class="text-[18px]" icon="solar:widget-4-linear"></iconify-icon>
+          原型总览
+          <iconify-icon class="ml-auto text-[13px] text-[#617c93]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</a>
+</nav>
+<div class="mt-auto rounded-xl border border-white/[0.08] bg-white/[0.04] p-3.5">
+<div class="flex items-center gap-2 text-[11px] font-medium text-[#bed2e2]">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          日志审计服务正常
+        </div>
+<p class="mt-2 text-[9px] leading-4 text-[#6d879d]">数据保留 180 天<br/>仅限校内授权人员查看</p>
+</div>
+</aside>
+<main class="min-w-0 flex-1 bg-[#f2f7fc] px-8 py-7">
+<div class="mx-auto max-w-[1500px]">
+<div class="mb-5 flex items-start justify-between gap-4">
+<div>
+<div class="mb-2 flex items-center gap-2 text-[11px] font-medium text-[#8ba1b5]">
+<span>系统管理</span>
+<iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+<span class="text-[#3f6e9c]">系统日志</span>
+</div>
+<h1 class="text-[27px] font-bold tracking-[-0.4px] text-[#1f3d59]">系统日志</h1>
+<p class="mt-1.5 text-[12px] text-[#839aad]">查看后台关键操作记录，保障业务过程可追溯</p>
+</div>
+<span class="rounded-lg border border-white bg-white px-3.5 py-2 text-[12px] font-medium text-[#5f7a91] shadow-sm">LogPage</span>
+</div>
+<section class="rounded-xl border border-white bg-white px-7 py-6 shadow-[0_14px_38px_-34px_rgba(26,57,92,0.5)]">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-2.5">
+<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#edf5fd] text-[#2c5c97]">
+<iconify-icon class="text-[20px]" icon="solar:document-text-bold-duotone"></iconify-icon>
+</span>
+<div>
+<h2 class="text-[19px] font-bold tracking-tight text-[#274763]">系统操作日志</h2>
+<p class="mt-0.5 text-[10px] text-[#91a6b8]">共 3 条样例记录 · 最近更新于 2026-10-19 14:36</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 rounded-lg bg-[#f4f8fc] px-3 py-2 text-[10px] text-[#8199ad]">
+<iconify-icon class="text-[14px]" icon="solar:shield-check-linear"></iconify-icon>
+                审计留痕已开启
+              </span>
+<button class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#d7e3ee] bg-white px-3.5 text-[11px] font-medium text-[#5b7890] transition hover:bg-[#f8fbfe]" id="refreshLogButton" type="button">
+<iconify-icon class="text-[15px]" icon="solar:refresh-linear"></iconify-icon>
+                刷新
+              </button>
+</div>
+</div>
+<div class="overflow-hidden rounded-lg border border-[#dce7f1]">
+<table class="data-table w-full border-collapse text-center">
+<thead>
+<tr class="bg-[#2c5c97] text-white">
+<th class="h-[66px] px-4 text-[13px] font-semibold">日志编号</th>
+<th class="h-[66px] px-4 text-[13px] font-semibold">操作人</th>
+<th class="h-[66px] px-4 text-[13px] font-semibold">角色</th>
+<th class="h-[66px] px-4 text-[13px] font-semibold">操作内容</th>
+<th class="h-[66px] px-4 text-[13px] font-semibold">操作时间</th>
+</tr>
+</thead>
+<tbody class="bg-white">
+<tr class="border-b border-[#e6eef6] transition hover:bg-[#f8fbfe]">
+<td class="h-[82px] px-4 text-[12px] font-medium text-[#2f4d68]">LOG202610001</td>
+<td class="h-[82px] px-4">
+<span class="inline-flex h-8 min-w-[96px] items-center justify-center rounded-md bg-[#4c8cd0] px-3 text-[11px] font-medium text-white shadow-sm">辅导员A</span>
+</td>
+<td class="h-[82px] px-4">
+<span class="inline-flex h-8 min-w-[80px] items-center justify-center rounded-md bg-[#e7f0fb] px-3 text-[11px] font-medium text-[#3b6da0]">辅导员</span>
+</td>
+<td class="h-[82px] px-5 text-left text-[12px] text-[#3e5c75]">
+                    审批申请 <span class="font-medium text-[#2f5d89]">SQ202610001</span>，结果：<span class="font-semibold text-emerald-600">通过</span>
+</td>
+<td class="h-[82px] px-4 text-[11px] text-[#718aa0]">2026-10-19 10:24</td>
+</tr>
+<tr class="border-b border-[#e6eef6] transition hover:bg-[#f8fbfe]">
+<td class="h-[82px] px-4 text-[12px] font-medium text-[#2f4d68]">LOG202610002</td>
+<td class="h-[82px] px-4">
+<span class="inline-flex h-8 min-w-[110px] items-center justify-center rounded-md bg-[#a8efc6] px-3 text-[11px] font-medium text-[#197045]">学工管理员B</span>
+</td>
+<td class="h-[82px] px-4">
+<span class="inline-flex h-8 min-w-[96px] items-center justify-center rounded-md bg-[#e6f7ed] px-3 text-[11px] font-medium text-[#278057]">学工管理员</span>
+</td>
+<td class="h-[82px] px-5 text-left text-[12px] text-[#3e5c75]">导出资金台账报表，共 6 条发放记录</td>
+<td class="h-[82px] px-4 text-[11px] text-[#718aa0]">2026-10-19 11:08</td>
+</tr>
+<tr class="transition hover:bg-[#f8fbfe]">
+<td class="h-[82px] px-4 text-[12px] font-medium text-[#2f4d68]">LOG202610003</td>
+<td class="h-[82px] px-4">
+<span class="inline-flex h-8 min-w-[96px] items-center justify-center rounded-md bg-[#4c8cd0] px-3 text-[11px] font-medium text-white shadow-sm">辅导员C</span>
+</td>
+<td class="h-[82px] px-4">
+<span class="inline-flex h-8 min-w-[80px] items-center justify-center rounded-md bg-[#e7f0fb] px-3 text-[11px] font-medium text-[#3b6da0]">辅导员</span>
+</td>
+<td class="h-[82px] px-5 text-left text-[12px] text-[#3e5c75]">
+                    审批申请 <span class="font-medium text-[#2f5d89]">SQ202610004</span>，结果：<span class="font-semibold text-rose-500">驳回</span>
+</td>
+<td class="h-[82px] px-4 text-[11px] text-[#718aa0]">2026-10-19 14:36</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-[10px] text-[#96aabc]">
+<span class="flex items-center gap-1.5">
+<iconify-icon class="text-[13px]" icon="solar:shield-keyhole-minimalistic-linear"></iconify-icon>
+              日志内容不可修改，用于内部审计与问题追踪
+            </span>
+<div class="flex items-center gap-2">
+<span>共 3 条记录 · 每页 10 条</span>
+<div class="flex items-center gap-1">
+<button class="pagination-button flex h-7 w-7 items-center justify-center rounded border border-[#dce7f1] bg-white text-[#a9bac8]" disabled="" type="button">
+<iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+</button>
+<button class="pagination-button flex h-7 w-7 items-center justify-center rounded bg-[#2c5c97] text-[10px] font-semibold text-white" type="button">1</button>
+<button class="pagination-button flex h-7 w-7 items-center justify-center rounded border border-[#dce7f1] bg-white text-[#a9bac8]" disabled="" type="button">
+<iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+</button>
+</div>
+</div>
+</div>
+</section>
+<div class="mt-4 flex flex-wrap items-center justify-between rounded-xl border border-white bg-white/65 px-5 py-3 text-[10px] text-[#829aaf] shadow-[0_10px_28px_-30px_rgba(26,57,92,0.5)]">
+<span class="flex items-center gap-2">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            日志存储服务正常
+          </span>
+<span>数据保留周期：180 天</span>
+</div>
+</div>
+</main>
+</div>
+<div class="pointer-events-none fixed bottom-8 left-1/2 z-[60] hidden -translate-x-1/2 items-center gap-2 rounded-xl bg-[#122640] px-5 py-3 text-[12px] font-medium text-white shadow-xl" id="toast">
+<iconify-icon class="text-[17px]" icon="solar:check-circle-bold"></iconify-icon>
+<span id="toastText">操作成功</span>
+</div>
+<script>
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2000);
+    }
+
+    document.getElementById('refreshLogButton').addEventListener('click', () => {
+      showToast('系统日志已刷新');
+    });
+    document.querySelectorAll('.pagination-button').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!button.disabled) showToast('当前已是第 1 页');
+      });
+    });
+    document.getElementById('topSearchButton').addEventListener('click', () => showToast('日志检索将在后续版本开放'));
+    document.getElementById('notificationButton').addEventListener('click', () => showToast('暂无新的系统通知'));
+    document.getElementById('userMenuButton').addEventListener('click', () => showToast('当前登录：王老师 · 辅导员'));
+  </script>
+</body>
+</html>

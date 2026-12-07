@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>学生登录｜校园小额助学互助金平台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background-color: #edf6ff;
+    }
+    .login-card {
+      box-shadow: 0 32px 90px -48px rgba(36, 75, 118, 0.46), 0 2px 8px rgba(64, 107, 150, 0.05);
+    }
+    .form-input {
+      transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+    .form-input:focus {
+      border-color: #2c5c97;
+      box-shadow: 0 0 0 3px rgba(44, 92, 151, 0.11);
+      background: #fff;
+      outline: none;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen overflow-x-hidden text-[#1d3e61]">
+<div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_14%,rgba(255,255,255,0.98),transparent_32%),radial-gradient(circle_at_92%_80%,rgba(186,216,244,0.45),transparent_34%),linear-gradient(125deg,#f6fbff_0%,#eaf4ff_55%,#f3f9ff_100%)]"></div>
+<div class="pointer-events-none fixed left-[8%] top-[22%] -z-10 h-[360px] w-[360px] rounded-full border border-white/80 bg-white/25 blur-2xl"></div>
+<div class="pointer-events-none fixed bottom-[-120px] right-[4%] -z-10 h-[420px] w-[420px] rounded-full bg-[#b9daf7]/20 blur-3xl"></div>
+<a class="absolute left-8 top-8 inline-flex items-center gap-2 rounded-xl border border-white/80 bg-white/65 px-4 py-2.5 text-[13px] font-medium text-[#557693] shadow-sm backdrop-blur transition hover:bg-white hover:text-[#2c5c97]" href="overview.html">
+<iconify-icon class="text-[16px]" icon="solar:arrow-left-linear"></iconify-icon>
+    返回方案总览
+  </a>
+<div class="absolute right-8 top-8 rounded-xl border border-white/90 bg-white/90 px-4 py-2.5 text-[14px] font-medium text-[#415f7d] shadow-[0_8px_24px_-16px_rgba(32,76,128,0.5)] backdrop-blur">
+    StudentLogin
+  </div>
+<main class="flex min-h-screen items-center justify-center px-6 py-24">
+<section class="login-card w-full max-w-[760px] rounded-[26px] border border-white bg-white px-14 py-12 sm:px-16">
+<div class="mb-10 text-center">
+<div class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#edf5fd] text-[#2c5c97] ring-1 ring-[#d7e7f6]">
+<iconify-icon class="text-[28px]" icon="solar:hand-heart-bold-duotone"></iconify-icon>
+</div>
+<h1 class="text-[30px] font-bold tracking-[-0.5px] text-[#214f84]">校园小额助学互助金平台 <span class="mx-1 font-light text-[#a5b9cc]">|</span> 学生登录</h1>
+<p class="mt-3 text-[13px] tracking-wide text-[#8aa2b8]">请使用本人学号登录，进入助学申请与还款服务</p>
+</div>
+<form class="space-y-6" id="loginForm" novalidate="">
+<div class="flex items-center gap-5">
+<label class="w-[82px] shrink-0 text-right text-[17px] font-semibold text-[#243f5c]" for="studentId">学号</label>
+<div class="relative flex-1">
+<input autocomplete="username" class="form-input h-[54px] w-full rounded-lg border border-[#cfe0ef] bg-[#fbfdff] px-4 text-[16px] text-[#264762] placeholder:text-[#aebfce]" id="studentId" inputmode="numeric" name="studentId" placeholder="输入学号" type="text" value="20260001"/>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<label class="w-[82px] shrink-0 text-right text-[17px] font-semibold text-[#243f5c]" for="password">密码</label>
+<div class="relative flex-1">
+<input autocomplete="current-password" class="form-input h-[54px] w-full rounded-lg border border-[#cfe0ef] bg-[#fbfdff] px-4 pr-12 text-[16px] text-[#264762] placeholder:text-[#aebfce]" id="password" name="password" placeholder="输入密码" type="password" value="123456"/>
+<button aria-label="显示密码" class="absolute right-1.5 top-1.5 flex h-[42px] w-[42px] items-center justify-center rounded-md text-[#8da3b7] transition hover:bg-[#edf5fd] hover:text-[#2c5c97]" id="togglePassword" type="button">
+<iconify-icon class="text-[20px]" icon="solar:lock-password-linear" id="passwordIcon"></iconify-icon>
+</button>
+</div>
+</div>
+<div class="hidden items-center gap-2 rounded-lg bg-rose-50 px-4 py-2.5 text-[12px] text-rose-600" id="errorMessage">
+<iconify-icon class="text-[16px]" icon="solar:danger-circle-linear"></iconify-icon>
+<span>请输入学号和密码后登录</span>
+</div>
+<div class="pt-5">
+<button class="flex h-[58px] w-full items-center justify-center gap-2 rounded-xl bg-[#2c5c97] text-[20px] font-semibold tracking-[0.3em] text-white shadow-[0_16px_26px_-18px_rgba(44,92,151,0.85)] transition hover:bg-[#244f84] active:scale-[0.995]" id="loginButton" type="submit">
+<span id="loginText">登录</span>
+</button>
+</div>
+</form>
+<div class="mt-7 flex items-center justify-between border-t border-[#edf3f9] pt-5 text-[12px] text-[#91a6ba]">
+<span class="inline-flex items-center gap-1.5"><iconify-icon class="text-[15px]" icon="solar:shield-check-linear"></iconify-icon>学生身份安全认证</span>
+<span>演示环境可直接登录</span>
+</div>
+</section>
+</main>
+<div class="pointer-events-none fixed bottom-8 left-1/2 z-50 hidden -translate-x-1/2 items-center gap-2 rounded-xl bg-[#173f6c] px-5 py-3 text-[13px] font-medium text-white shadow-xl" id="toast">
+<iconify-icon class="text-[18px]" icon="solar:check-circle-bold"></iconify-icon>
+<span id="toastText">登录成功</span>
+</div>
+<script>
+    const form = document.getElementById('loginForm');
+    const idInput = document.getElementById('studentId');
+    const passwordInput = document.getElementById('password');
+    const errorMessage = document.getElementById('errorMessage');
+    const loginButton = document.getElementById('loginButton');
+    const loginText = document.getElementById('loginText');
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordIcon = document.getElementById('passwordIcon');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    let toastTimer;
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 1800);
+    }
+
+    togglePassword.addEventListener('click', () => {
+      const show = passwordInput.type === 'password';
+      passwordInput.type = show ? 'text' : 'password';
+      passwordIcon.setAttribute('icon', show ? 'solar:eye-linear' : 'solar:lock-password-linear');
+      togglePassword.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const studentId = idInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      if (!studentId || !password) {
+        errorMessage.classList.remove('hidden');
+        errorMessage.classList.add('flex');
+        if (!studentId) idInput.focus();
+        else passwordInput.focus();
+        return;
+      }
+
+      errorMessage.classList.add('hidden');
+      errorMessage.classList.remove('flex');
+      loginButton.disabled = true;
+      loginButton.classList.add('cursor-wait', 'opacity-90');
+      loginText.textContent = '正在登录…';
+      showToast('身份验证通过');
+
+      setTimeout(() => {
+        window.location.href = 'aid-apply.html';
+      }, 650);
+    });
+
+    [idInput, passwordInput].forEach((input) => {
+      input.addEventListener('input', () => {
+        if (!errorMessage.classList.contains('hidden')) {
+          errorMessage.classList.add('hidden');
+          errorMessage.classList.remove('flex');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

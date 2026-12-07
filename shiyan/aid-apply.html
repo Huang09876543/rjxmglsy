@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>互助金申请｜校园小额助学互助金平台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background-color: #edf6ff;
+    }
+    .form-control {
+      transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+    .form-control:focus {
+      border-color: #2c5c97;
+      box-shadow: 0 0 0 3px rgba(44, 92, 151, 0.1);
+      background: #fff;
+      outline: none;
+    }
+    .month-chip { transition: all 160ms ease; }
+    .upload-zone { transition: border-color 160ms ease, background 160ms ease; }
+    .upload-zone:hover, .upload-zone.is-dragging { border-color: #6f9ac6; background: #f4f9ff; }
+    .modal-enter { animation: modalIn 180ms ease-out; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen overflow-x-hidden text-[#1d3e61]">
+<div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_9%_8%,rgba(255,255,255,0.98),transparent_31%),radial-gradient(circle_at_92%_82%,rgba(184,215,244,0.44),transparent_33%),linear-gradient(126deg,#f6fbff_0%,#ebf5ff_56%,#f4faff_100%)]"></div>
+<div class="pointer-events-none fixed -right-24 top-24 -z-10 h-[430px] w-[430px] rounded-full bg-[#c3ddf6]/20 blur-3xl"></div>
+<header class="flex h-[72px] items-center bg-[#122640] text-white shadow-[0_8px_22px_-18px_rgba(8,26,46,0.8)]">
+<a class="flex h-full w-[244px] shrink-0 items-center gap-3 border-r border-white/10 px-6 transition hover:bg-white/5" href="overview.html">
+<span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2c5c97] text-white shadow-sm">
+<iconify-icon class="text-[21px]" icon="solar:hand-heart-bold-duotone"></iconify-icon>
+</span>
+<div class="min-w-0">
+<p class="truncate text-[14px] font-semibold tracking-wide">校园助学互助金</p>
+<p class="mt-0.5 text-[9px] tracking-[0.18em] text-[#8ca7c0]">STUDENT PORTAL</p>
+</div>
+</a>
+<nav class="flex h-full flex-1 items-center gap-1 px-6">
+<a class="relative flex h-full items-center gap-2 bg-[#234e7b] px-5 text-[14px] font-semibold text-white" href="aid-apply.html">
+<iconify-icon class="text-[18px]" icon="solar:document-add-bold-duotone"></iconify-icon>
+        提交申请
+        <span class="absolute inset-x-0 bottom-0 h-[3px] bg-[#74b3ee]"></span>
+</a>
+<a class="flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] transition hover:bg-white/5 hover:text-white" href="apply-status.html">
+<iconify-icon class="text-[18px]" icon="solar:clipboard-list-linear"></iconify-icon>
+        进度查询
+      </a>
+<a class="flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] transition hover:bg-white/5 hover:text-white" href="repay-record.html">
+<iconify-icon class="text-[18px]" icon="solar:wallet-money-linear"></iconify-icon>
+        还款记录
+      </a>
+<a class="flex h-full items-center gap-2 px-5 text-[14px] text-[#a9bed1] transition hover:bg-white/5 hover:text-white" href="personal-center.html">
+<iconify-icon class="text-[18px]" icon="solar:user-rounded-linear"></iconify-icon>
+        个人中心
+      </a>
+</nav>
+<div class="flex items-center gap-2 pr-6">
+<button aria-label="通知" class="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#b6c9da] transition hover:bg-white/10 hover:text-white" id="notificationButton" type="button">
+<iconify-icon class="text-[20px]" icon="solar:bell-linear"></iconify-icon>
+<span class="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-rose-400 ring-2 ring-[#122640]" id="notifBadge"></span>
+</button>
+<span class="mx-2 h-6 w-px bg-white/[0.12]"></span>
+<a class="flex items-center gap-2.5 rounded-lg py-1 pl-1 pr-2 transition hover:bg-white/5" href="personal-center.html">
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#dbe7f2] text-[#42637f] ring-2 ring-white/[0.15]">
+<iconify-icon class="text-[21px]" icon="solar:user-rounded-bold"></iconify-icon>
+</span>
+<span class="text-left">
+<span class="block text-[12px] font-medium text-white">张同学</span>
+<span class="block text-[9px] text-[#8fa6bb]">学号 20260001</span>
+</span>
+</a>
+</div>
+</header>
+<div class="absolute right-6 top-[64px] z-50 hidden w-[340px] overflow-hidden rounded-xl border border-[#e2ebf5] bg-white text-[#213a54] shadow-[0_24px_60px_-24px_rgba(16,43,71,0.45)]" id="notificationPanel">
+<div class="flex items-center justify-between border-b border-[#edf2f8] px-4 py-3">
+<span class="text-[13px] font-semibold text-[#274763]">消息通知</span>
+<button class="text-[11px] text-[#6d8ba7] transition hover:text-[#2c5c97]" id="markAllRead" type="button">全部标为已读</button>
+</div>
+<div class="max-h-[320px] divide-y divide-[#f0f5fa] overflow-y-auto">
+<div class="flex gap-3 px-4 py-3 transition hover:bg-[#f7fbfe]">
+<span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-500">
+<iconify-icon class="text-[17px]" icon="solar:check-circle-bold"></iconify-icon>
+</span>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-semibold text-[#2c4d6e]">审批结果通知</p>
+<p class="mt-0.5 text-[11px] leading-4 text-[#6b839a]">你的申请 SQ202610001 已通过辅导员审批</p>
+<p class="mt-1 text-[10px] text-[#9db2c4]">2026-10-24 14:30</p>
+</div>
+<span class="notif-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400"></span>
+</div>
+<div class="flex gap-3 px-4 py-3 transition hover:bg-[#f7fbfe]">
+<span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#eaf3fd] text-[#2c5c97]">
+<iconify-icon class="text-[17px]" icon="solar:wallet-money-bold"></iconify-icon>
+</span>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-semibold text-[#2c4d6e]">放款到账通知</p>
+<p class="mt-0.5 text-[11px] leading-4 text-[#6b839a]">互助金 ¥2,000 已发放至绑定校园卡账户</p>
+<p class="mt-1 text-[10px] text-[#9db2c4]">2026-10-22 09:15</p>
+</div>
+<span class="notif-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400"></span>
+</div>
+<div class="flex gap-3 px-4 py-3 transition hover:bg-[#f7fbfe]">
+<span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-500">
+<iconify-icon class="text-[17px]" icon="solar:alarm-clock-bold"></iconify-icon>
+</span>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-semibold text-[#2c4d6e]">还款提醒</p>
+<p class="mt-0.5 text-[11px] leading-4 text-[#6b839a]">第 2 期还款 ¥334 将于 2026-11-15 到期，请按时还款</p>
+<p class="mt-1 text-[10px] text-[#9db2c4]">2026-10-20 18:00</p>
+</div>
+<span class="notif-dot invisible mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400"></span>
+</div>
+</div>
+<a class="block border-t border-[#edf2f8] py-2.5 text-center text-[11px] font-medium text-[#6d8ba7] transition hover:text-[#2c5c97]" href="notice-list.html">查看全部消息</a>
+</div>
+<div class="flex min-h-[calc(100vh-72px)]">
+<aside class="flex w-[244px] shrink-0 flex-col bg-[#0d1d30] px-4 py-6 text-[#a9bdce]">
+<div class="mb-6 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/5 px-3.5 py-3">
+<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#254767] text-[#c2dcf2]">
+<iconify-icon class="text-[20px]" icon="solar:user-rounded-bold-duotone"></iconify-icon>
+</span>
+<div class="min-w-0">
+<p class="truncate text-[12px] font-semibold text-[#dce9f4]">张同学</p>
+<p class="mt-0.5 text-[9px] text-[#7f98ad]">计算机学院 · 软件工程</p>
+</div>
+<span class="ml-auto h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+</div>
+<p class="mb-2 px-3 text-[9px] font-semibold tracking-[0.18em] text-[#5f7b93]">学生服务</p>
+<nav class="space-y-1">
+<a class="flex h-11 items-center gap-3 rounded-lg bg-[#2c5c97] px-3.5 text-[13px] font-semibold text-white shadow-[0_8px_20px_-14px_rgba(0,0,0,0.9)]" href="aid-apply.html">
+<iconify-icon class="text-[19px]" icon="solar:document-add-linear"></iconify-icon>
+          互助金申请
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="apply-status.html">
+<iconify-icon class="text-[19px]" icon="solar:clipboard-list-linear"></iconify-icon>
+          申请进度
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="repay-record.html">
+<iconify-icon class="text-[19px]" icon="solar:wallet-money-linear"></iconify-icon>
+          还款记录
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="personal-center.html">
+<iconify-icon class="text-[19px]" icon="solar:user-rounded-linear"></iconify-icon>
+          个人中心
+        </a>
+<a class="flex h-11 items-center gap-3 rounded-lg px-3.5 text-[13px] transition hover:bg-white/[0.06] hover:text-white" href="notice-list.html">
+<iconify-icon class="text-[19px]" icon="solar:bell-linear"></iconify-icon>
+          消息通知
+          <span class="ml-auto rounded-full bg-rose-400/90 px-1.5 py-0.5 text-[9px] font-semibold text-white">2</span>
+        </a>
+</nav>
+<p class="mb-2 mt-7 px-3 text-[9px] font-semibold tracking-[0.18em] text-[#5f7b93]">快捷入口</p>
+<nav class="space-y-1">
+<a class="flex h-10 items-center gap-3 rounded-lg px-3.5 text-[12px] transition hover:bg-white/[0.06] hover:text-white" href="admin-login.html">
+<iconify-icon class="text-[18px]" icon="solar:clipboard-check-linear"></iconify-icon>
+          管理端演示
+          <iconify-icon class="ml-auto text-[13px] text-[#617c93]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</a>
+<a class="flex h-10 items-center gap-3 rounded-lg px-3.5 text-[12px] transition hover:bg-white/[0.06] hover:text-white" href="overview.html">
+<iconify-icon class="text-[18px]" icon="solar:widget-4-linear"></iconify-icon>
+          原型总览
+          <iconify-icon class="ml-auto text-[13px] text-[#617c93]" icon="solar:arrow-up-right-linear"></iconify-icon>
+</a>
+</nav>
+<div class="mt-auto rounded-xl border border-white/[0.08] bg-white/[0.04] p-3.5">
+<div class="flex items-center gap-2 text-[11px] font-medium text-[#bed2e2]">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          平台服务正常
+        </div>
+<p class="mt-2 text-[9px] leading-4 text-[#6d879d]">数据同步 2026-10-26<br />信息仅用于校内助学审核</p>
+</div>
+</aside>
+<main class="min-w-0 flex-1 px-10 py-8">
+<header class="mx-auto mb-6 flex w-full max-w-[1040px] flex-wrap items-end justify-between gap-5">
+<div>
+<div class="mb-3 flex items-center gap-2 text-[12px] font-medium text-[#7f98af]">
+<a class="transition hover:text-[#2c5c97]" href="personal-center.html">个人中心</a>
+<iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+<span class="text-[#2c5c97]">互助金申请</span>
+</div>
+<h1 class="text-[38px] font-bold tracking-[-0.8px] text-[#203f60]">小额助学互助金申请</h1>
+<p class="mt-2 text-[14px] text-[#7f98ae]">请如实填写申请信息，提交后将进入辅导员初审流程</p>
+</div>
+<div class="flex items-center gap-4">
+<a class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#5f80a0] transition hover:text-[#2c5c97]" href="apply-status.html">
+<iconify-icon class="text-[17px]" icon="solar:clipboard-list-linear"></iconify-icon>
+          查看申请进度
+        </a>
+<span class="h-4 w-px bg-[#cddeed]"></span>
+<span class="inline-flex items-center gap-1.5 text-[12px] text-[#88a0b5]">
+<span class="h-1.5 w-1.5 rounded-full bg-[#5f98cc]"></span>
+          当前步骤：填写申请
+        </span>
+</div>
+</header>
+<section class="mx-auto w-full max-w-[1040px] rounded-[26px] border border-white bg-white p-10 shadow-[0_34px_90px_-54px_rgba(36,75,118,0.50)]">
+<form class="space-y-5" id="applyForm" novalidate="">
+<div class="flex items-start gap-4">
+<label class="flex h-11 w-[96px] shrink-0 items-center justify-end text-[15px] font-semibold text-[#304c68]">学号</label>
+<div class="min-w-0 flex-1">
+<input class="h-11 w-full cursor-default rounded-lg border border-[#dce6ef] bg-[#f9fbfd] px-4 text-[15px] text-[#596f84] outline-none" id="studentId" readonly="" type="text" value="20260001"/>
+</div>
+<span class="mt-2.5 flex h-6 w-[48px] shrink-0 items-center justify-center rounded-md border border-[#e8eef5] bg-[#f5f8fb] text-[11px] text-[#9aacbd]">只读</span>
+</div>
+<div class="flex items-start gap-4">
+<label class="flex h-11 w-[96px] shrink-0 items-center justify-end text-[15px] font-semibold text-[#304c68]">姓名</label>
+<div class="min-w-0 flex-1">
+<input class="h-11 w-full cursor-default rounded-lg border border-[#dce6ef] bg-[#f9fbfd] px-4 text-[15px] text-[#596f84] outline-none" id="studentName" readonly="" type="text" value="张同学"/>
+</div>
+<span class="mt-2.5 flex h-6 w-[48px] shrink-0 items-center justify-center rounded-md border border-[#e8eef5] bg-[#f5f8fb] text-[11px] text-[#9aacbd]">只读</span>
+</div>
+<div class="flex items-start gap-4">
+<label class="flex h-11 w-[96px] shrink-0 items-center justify-end text-[15px] font-semibold text-[#304c68]">学院专业</label>
+<div class="relative min-w-0 flex-1">
+<button aria-expanded="false" aria-haspopup="listbox" class="form-control flex h-11 w-full items-center justify-between rounded-lg border border-[#cfe0ef] bg-white px-4 text-left text-[15px] text-[#273f58] outline-none hover:border-[#acc9e2]" id="collegeToggle" type="button">
+<span id="collegeValue">计算机学院 · 软件工程</span>
+<iconify-icon class="text-[17px] text-[#6d8ba7] transition-transform" icon="solar:alt-arrow-down-linear" id="collegeChevron"></iconify-icon>
+</button>
+<div class="absolute left-0 top-[calc(100%+6px)] z-30 hidden w-full overflow-hidden rounded-lg border border-[#d5e2ee] bg-white p-1 shadow-[0_18px_40px_-20px_rgba(38,76,117,0.38)]" id="collegeMenu">
+<button class="college-option flex w-full items-center justify-between rounded-md bg-[#2c5c97] px-3 py-2.5 text-left text-[14px] text-white" data-college="计算机学院 · 软件工程" type="button">
+<span>计算机学院 · 软件工程</span>
+<iconify-icon class="text-[16px]" icon="solar:check-read-linear"></iconify-icon>
+</button>
+<button class="college-option flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-[14px] text-[#405a74] transition hover:bg-[#eef5fc]" data-college="经管学院 · 财务管理" type="button">
+<span>经管学院 · 财务管理</span>
+<iconify-icon class="hidden text-[16px]" icon="solar:check-read-linear"></iconify-icon>
+</button>
+<button class="college-option flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-[14px] text-[#405a74] transition hover:bg-[#eef5fc]" data-college="外国语学院 · 英语" type="button">
+<span>外国语学院 · 英语</span>
+<iconify-icon class="hidden text-[16px]" icon="solar:check-read-linear"></iconify-icon>
+</button>
+<button class="college-option flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-[14px] text-[#405a74] transition hover:bg-[#eef5fc]" data-college="机械工程学院 · 机械设计" type="button">
+<span>机械工程学院 · 机械设计</span>
+<iconify-icon class="hidden text-[16px]" icon="solar:check-read-linear"></iconify-icon>
+</button>
+</div>
+</div>
+<span class="mt-2.5 w-[48px] shrink-0"></span>
+</div>
+<div class="flex items-start gap-4">
+<label class="flex h-11 w-[96px] shrink-0 items-center justify-end text-[15px] font-semibold text-[#304c68]" for="amount">申请金额</label>
+<div class="min-w-0 flex-1">
+<div class="relative w-full max-w-[300px]">
+<input class="form-control h-11 w-full rounded-lg border border-[#cfe0ef] bg-white px-4 pr-12 text-[15px] text-[#273f58] outline-none" id="amount" max="5000" min="500" step="100" type="number" value="2000"/>
+<span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[13px] text-[#91a6ba]">元</span>
+</div>
+<p class="mt-2 flex items-center gap-1.5 text-[12px] text-[#94a7b9]">
+<iconify-icon class="text-[14px]" icon="solar:info-circle-linear"></iconify-icon>
+              500~5000 元，请根据实际困难情况合理申请
+            </p>
+<p class="mt-1.5 hidden text-[12px] text-rose-500" id="amountError">申请金额需在 500~5000 元之间</p>
+</div>
+<span class="mt-2.5 w-[48px] shrink-0"></span>
+</div>
+<div class="flex items-start gap-4">
+<label class="flex h-11 w-[96px] shrink-0 items-center justify-end text-[15px] font-semibold text-[#304c68]">分期月数</label>
+<div aria-label="分期月数" class="flex flex-1 flex-wrap items-center gap-3 pt-1.5" role="radiogroup">
+<button class="month-chip inline-flex h-9 items-center gap-2 rounded-full border border-[#cfe0ef] bg-white px-4 text-[14px] text-[#435e78] hover:border-[#9ebedb]" data-month="3" type="button">
+<span class="month-dot flex h-4 w-4 items-center justify-center rounded-full border border-[#b5cce0]">
+<span class="month-dot-inner hidden h-1.5 w-1.5 rounded-full bg-white"></span>
+</span>
+              3 个月
+            </button>
+<button class="month-chip inline-flex h-9 items-center gap-2 rounded-full border border-[#2c5c97] bg-[#2c5c97] px-4 text-[14px] text-white shadow-sm" data-month="6" type="button">
+<span class="month-dot flex h-4 w-4 items-center justify-center rounded-full border border-white/70">
+<span class="month-dot-inner h-1.5 w-1.5 rounded-full bg-white"></span>
+</span>
+              6 个月
+            </button>
+<button class="month-chip inline-flex h-9 items-center gap-2 rounded-full border border-[#cfe0ef] bg-white px-4 text-[14px] text-[#435e78] hover:border-[#9ebedb]" data-month="12" type="button">
+<span class="month-dot flex h-4 w-4 items-center justify-center rounded-full border border-[#b5cce0]">
+<span class="month-dot-inner hidden h-1.5 w-1.5 rounded-full bg-white"></span>
+</span>
+              12 个月
+            </button>
+<span class="text-[12px] text-[#92a7b9]">每月应还约 <b class="font-semibold text-[#55799c]" id="monthlyEstimate">334</b> 元</span>
+</div>
+<span class="mt-2.5 w-[48px] shrink-0"></span>
+</div>
+<div class="flex items-start gap-4">
+<label class="flex h-11 w-[96px] shrink-0 items-center justify-end text-[15px] font-semibold text-[#304c68]" for="reason">困难情况说明</label>
+<div class="min-w-0 flex-1">
+<textarea class="form-control min-h-[132px] w-full resize-y rounded-lg border border-[#cfe0ef] bg-white px-4 py-3 text-[14px] leading-7 text-[#304b65] placeholder:text-[#a3b4c3] outline-none" id="reason" placeholder="请简要说明家庭经济困难情况" rows="5"></textarea>
+<div class="mt-1.5 flex items-center justify-between text-[11px] text-[#9aafc1]">
+<span>建议说明家庭收入、突发困难及资金用途</span>
+<span><span id="reasonCount">0</span>/200</span>
+</div>
+</div>
+<span class="mt-2.5 w-[48px] shrink-0"></span>
+</div>
+<div class="flex items-start gap-4">
+<label class="flex h-11 w-[96px] shrink-0 items-center justify-end text-[15px] font-semibold text-[#304c68]">佐证材料上传</label>
+<div class="min-w-0 flex-1">
+<input accept=".jpg,.jpeg,.png,.pdf" class="hidden" id="fileInput" multiple="" type="file"/>
+<div class="upload-zone flex min-h-[62px] w-full max-w-[480px] cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#c7d9e9] bg-[#f8fbfe] px-4 py-3" id="uploadZone">
+<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#5d84a8] shadow-sm ring-1 ring-[#e1ebf4]">
+<iconify-icon class="text-[20px]" icon="solar:folder-with-files-linear"></iconify-icon>
+</span>
+<div class="min-w-0">
+<p class="text-[13px] font-medium text-[#496880]">点击或拖拽上传材料</p>
+<p class="mt-0.5 text-[11px] text-[#9aafc0]">支持 JPG / PNG / PDF，单个文件不超过 5MB</p>
+</div>
+<iconify-icon class="ml-auto text-[19px] text-[#9bb1c3]" icon="solar:upload-linear"></iconify-icon>
+</div>
+<div class="mt-2 hidden max-w-[480px] space-y-1.5" id="fileList"></div>
+</div>
+<span class="mt-2.5 w-[48px] shrink-0"></span>
+</div>
+<div class="flex items-center justify-center gap-4 pt-4">
+<button class="flex h-[46px] w-[196px] items-center justify-center gap-2 rounded-md bg-[#2c5c97] text-[16px] font-semibold text-white shadow-[0_12px_24px_-18px_rgba(44,92,151,0.9)] transition hover:bg-[#244f84]" id="submitButton" type="submit">
+            提交申请
+          </button>
+<button class="h-[46px] w-[140px] rounded-md border border-[#c9d9e8] bg-white text-[15px] font-medium text-[#4e6c86] transition hover:border-[#aac5dc] hover:bg-[#f8fbfe]" id="resetButton" type="button">
+            重置
+          </button>
+</div>
+</form>
+</section>
+<p class="mx-auto mt-5 flex w-full max-w-[1040px] items-center justify-center gap-1.5 text-[11px] text-[#95aabd]">
+<iconify-icon class="text-[14px]" icon="solar:shield-check-linear"></iconify-icon>
+      所填信息仅用于校内助学互助金审核，平台将严格保护个人隐私
+    </p>
+</main>
+</div>
+<!-- 提交成功弹窗 -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-[#102b47]/40 p-6 backdrop-blur-[3px]" id="successModal">
+<div class="modal-enter w-full max-w-[460px] overflow-hidden rounded-2xl border border-white bg-white shadow-[0_32px_90px_-30px_rgba(11,38,67,0.54)]">
+<div class="flex items-center justify-between border-b border-[#edf2f7] px-6 py-4">
+<h2 class="text-[18px] font-bold text-[#233f5b]">提交申请</h2>
+<button aria-label="关闭弹窗" class="flex h-8 w-8 items-center justify-center rounded-md text-[#91a4b7] transition hover:bg-[#f2f7fb] hover:text-[#2c5c97]" id="modalCloseTop" type="button">
+<iconify-icon class="text-[21px]" icon="solar:close-circle-linear"></iconify-icon>
+</button>
+</div>
+<div class="px-7 py-8 text-center">
+<div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-500 ring-8 ring-emerald-50/50">
+<iconify-icon class="text-[34px]" icon="solar:check-circle-bold"></iconify-icon>
+</div>
+<h3 class="text-[22px] font-bold text-[#24445f]">提交成功</h3>
+<p class="mx-auto mt-2 max-w-[310px] text-[13px] leading-6 text-[#7c93a8]">你的助学互助金申请已提交，辅导员将在 1~2 个工作日内完成初审，请留意进度变化。</p>
+<div class="mt-5 rounded-xl bg-[#f6fafe] px-4 py-3 text-left text-[12px] text-[#68859d]">
+<div class="flex items-center justify-between"><span>申请编号</span><b class="font-semibold text-[#34587a]">SQ202610001</b></div>
+<div class="mt-1.5 flex items-center justify-between"><span>申请金额</span><b class="font-semibold text-[#34587a]">¥ <span id="modalAmount">2,000</span></b></div>
+</div>
+<div class="mt-6 flex gap-3">
+<button class="h-11 flex-1 rounded-lg border border-[#d2deea] bg-white text-[14px] font-medium text-[#5b748a] transition hover:bg-[#f7fafc]" id="modalCancel" type="button">关闭</button>
+<button class="h-11 flex-1 rounded-lg bg-[#2c5c97] text-[14px] font-semibold text-white transition hover:bg-[#244f84]" id="modalGo" type="button">查看申请进度</button>
+</div>
+</div>
+</div>
+</div>
+<div class="pointer-events-none fixed bottom-8 left-1/2 z-[60] hidden -translate-x-1/2 items-center gap-2 rounded-xl bg-[#173f6c] px-5 py-3 text-[13px] font-medium text-white shadow-xl" id="toast">
+<iconify-icon class="text-[18px]" icon="solar:check-circle-bold"></iconify-icon>
+<span id="toastText">操作成功</span>
+</div>
+<script>
+    const collegeToggle = document.getElementById('collegeToggle');
+    const collegeMenu = document.getElementById('collegeMenu');
+    const collegeValue = document.getElementById('collegeValue');
+    const collegeChevron = document.getElementById('collegeChevron');
+    const amountInput = document.getElementById('amount');
+    const amountError = document.getElementById('amountError');
+    const monthlyEstimate = document.getElementById('monthlyEstimate');
+    const monthButtons = document.querySelectorAll('[data-month]');
+    const reason = document.getElementById('reason');
+    const reasonCount = document.getElementById('reasonCount');
+    const uploadZone = document.getElementById('uploadZone');
+    const fileInput = document.getElementById('fileInput');
+    const fileList = document.getElementById('fileList');
+    const applyForm = document.getElementById('applyForm');
+    const resetButton = document.getElementById('resetButton');
+    const successModal = document.getElementById('successModal');
+    const modalCloseTop = document.getElementById('modalCloseTop');
+    const modalCancel = document.getElementById('modalCancel');
+    const modalGo = document.getElementById('modalGo');
+    const modalAmount = document.getElementById('modalAmount');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    let selectedMonths = 6;
+    let selectedFiles = [];
+    let toastTimer;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 1800);
+    }
+
+    function closeCollegeMenu() {
+      collegeMenu.classList.add('hidden');
+      collegeChevron.classList.remove('rotate-180');
+      collegeToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    collegeToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isHidden = collegeMenu.classList.contains('hidden');
+      collegeMenu.classList.toggle('hidden');
+      collegeChevron.classList.toggle('rotate-180', isHidden);
+      collegeToggle.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    document.querySelectorAll('.college-option').forEach((option) => {
+      option.addEventListener('click', () => {
+        collegeValue.textContent = option.dataset.college;
+        document.querySelectorAll('.college-option').forEach((item) => {
+          item.classList.remove('bg-[#2c5c97]', 'text-white');
+          item.classList.add('text-[#405a74]');
+          const check = item.querySelector('iconify-icon');
+          check.classList.add('hidden');
+        });
+        option.classList.remove('text-[#405a74]');
+        option.classList.add('bg-[#2c5c97]', 'text-white');
+        option.querySelector('iconify-icon').classList.remove('hidden');
+        closeCollegeMenu();
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!collegeMenu.contains(event.target) && !collegeToggle.contains(event.target)) closeCollegeMenu();
+    });
+
+    function updateMonths(months) {
+      selectedMonths = months;
+      monthButtons.forEach((button) => {
+        const active = Number(button.dataset.month) === months;
+        const dot = button.querySelector('.month-dot');
+        const inner = button.querySelector('.month-dot-inner');
+        button.classList.toggle('bg-[#2c5c97]', active);
+        button.classList.toggle('border-[#2c5c97]', active);
+        button.classList.toggle('text-white', active);
+        button.classList.toggle('shadow-sm', active);
+        button.classList.toggle('bg-white', !active);
+        button.classList.toggle('border-[#cfe0ef]', !active);
+        button.classList.toggle('text-[#435e78]', !active);
+        dot.classList.toggle('border-white/70', active);
+        dot.classList.toggle('border-[#b5cce0]', !active);
+        inner.classList.toggle('hidden', !active);
+      });
+      updateEstimate();
+    }
+
+    function updateEstimate() {
+      const amount = Number(amountInput.value) || 0;
+      const monthly = Math.round(amount / selectedMonths);
+      monthlyEstimate.textContent = monthly > 0 ? monthly.toLocaleString('zh-CN') : '—';
+    }
+
+    monthButtons.forEach((button) => {
+      button.addEventListener('click', () => updateMonths(Number(button.dataset.month)));
+    });
+
+    amountInput.addEventListener('input', () => {
+      updateEstimate();
+      const amount = Number(amountInput.value);
+      const invalid = amountInput.value !== '' && (amount < 500 || amount > 5000 || Number.isNaN(amount));
+      amountError.classList.toggle('hidden', !invalid);
+      amountInput.classList.toggle('border-rose-300', invalid);
+    });
+
+    reason.addEventListener('input', () => {
+      if (reason.value.length > 200) reason.value = reason.value.slice(0, 200);
+      reasonCount.textContent = reason.value.length;
+    });
+
+    function renderFiles() {
+      fileList.innerHTML = '';
+      if (!selectedFiles.length) {
+        fileList.classList.add('hidden');
+        return;
+      }
+      fileList.classList.remove('hidden');
+      selectedFiles.slice(0, 4).forEach((file, index) => {
+        const item = document.createElement('div');
+        item.className = 'flex items-center gap-2 rounded-lg border border-[#e0eaf3] bg-white px-3 py-2 text-[12px] text-[#5b7388]';
+        const name = document.createElement('span');
+        name.className = 'min-w-0 flex-1 truncate';
+        name.textContent = file.name;
+        const type = document.createElement('span');
+        type.className = 'shrink-0 rounded bg-[#edf5fd] px-1.5 py-0.5 text-[10px] text-[#6d8fad]';
+        type.textContent = file.type === 'application/pdf' ? 'PDF' : '图片';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'shrink-0 text-[#9eb1c2] transition hover:text-rose-500';
+        remove.innerHTML = '<iconify-icon icon="solar:close-circle-linear" class="text-[16px]"></iconify-icon>';
+        remove.addEventListener('click', () => {
+          selectedFiles.splice(index, 1);
+          renderFiles();
+        });
+        item.append(name, type, remove);
+        fileList.appendChild(item);
+      });
+    }
+
+    uploadZone.addEventListener('click', () => fileInput.click());
+    uploadZone.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      uploadZone.classList.add('is-dragging');
+    });
+    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('is-dragging'));
+    uploadZone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      uploadZone.classList.remove('is-dragging');
+      const files = Array.from(event.dataTransfer.files);
+      if (files.length) {
+        selectedFiles = files.slice(0, 4);
+        renderFiles();
+        showToast(`已添加 ${selectedFiles.length} 份材料`);
+      }
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) {
+        selectedFiles = Array.from(fileInput.files).slice(0, 4);
+        renderFiles();
+        showToast(`已添加 ${selectedFiles.length} 份材料`);
+      }
+    });
+
+    function clearForm() {
+      document.getElementById('studentId').value = '20260001';
+      document.getElementById('studentName').value = '张同学';
+      collegeValue.textContent = '计算机学院 · 软件工程';
+      amountInput.value = '2000';
+      reason.value = '';
+      reasonCount.textContent = '0';
+      selectedFiles = [];
+      renderFiles();
+      fileInput.value = '';
+      amountError.classList.add('hidden');
+      amountInput.classList.remove('border-rose-300');
+      updateMonths(6);
+    }
+
+    resetButton.addEventListener('click', () => {
+      clearForm();
+      showToast('表单已重置');
+    });
+
+    function openModal(amount) {
+      modalAmount.textContent = Number(amount).toLocaleString('zh-CN');
+      successModal.classList.remove('hidden');
+      successModal.classList.add('flex');
+    }
+
+    function closeModal(goToStatus) {
+      successModal.classList.add('hidden');
+      successModal.classList.remove('flex');
+      if (goToStatus) window.location.href = 'apply-status.html';
+    }
+
+    applyForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const amount = Number(amountInput.value);
+      if (!amountInput.value || Number.isNaN(amount) || amount < 500 || amount > 5000) {
+        amountError.classList.remove('hidden');
+        amountInput.classList.add('border-rose-300');
+        amountInput.focus();
+        showToast('请检查申请金额');
+        return;
+      }
+
+      const submitButton = document.getElementById('submitButton');
+      submitButton.disabled = true;
+      submitButton.classList.add('cursor-wait', 'opacity-80');
+      submitButton.textContent = '正在提交…';
+
+      setTimeout(() => {
+        submitButton.disabled = false;
+        submitButton.classList.remove('cursor-wait', 'opacity-80');
+        submitButton.textContent = '提交申请';
+        openModal(amount);
+      }, 420);
+    });
+
+    modalCloseTop.addEventListener('click', () => closeModal(true));
+    modalGo.addEventListener('click', () => closeModal(true));
+    modalCancel.addEventListener('click', () => closeModal(true));
+    successModal.addEventListener('click', (event) => {
+      if (event.target === successModal) closeModal(false);
+    });
+    reason.addEventListener('input', () => updateEstimate());
+    updateMonths(6);
+  </script>
+<script>
+    const notifBtn = document.getElementById('notificationButton');
+    const notifPanel = document.getElementById('notificationPanel');
+    const notifBadge = document.getElementById('notifBadge');
+    notifBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifPanel.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!notifPanel.contains(e.target) && !notifBtn.contains(e.target)) notifPanel.classList.add('hidden');
+    });
+    document.getElementById('markAllRead').addEventListener('click', () => {
+      document.querySelectorAll('.notif-dot').forEach(d => d.classList.add('invisible'));
+      notifBadge.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
